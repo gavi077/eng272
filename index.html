@@ -1,553 +1,1034 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>EveryAyah — Аят за аятом</title>
-<meta name="theme-color" content="#08120f">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;500;600&family=Scheherazade+New:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Construction English — Alikhan</title>
 <style>
 :root{
-  --bg:#07110e;--bg2:#0c1915;--panel:#101e19;--panel2:#13241e;
-  --gold:#b99150;--gold2:#d0b06f;--ink:#f1e7d2;--muted:#9d947f;
-  --paper:#d8c39a;--paperInk:#342918;--line:rgba(201,166,96,.33);
+  --bg:#0f1318;--panel:#171d24;--card:#202833;--soft:#2a3441;--text:#f3f6f9;--muted:#aab6c4;
+  --accent:#e3b34b;--accent2:#f4d27c;--ok:#63c78b;--danger:#ff7b7b;--line:#34404d;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:
- radial-gradient(circle at 50% -20%,rgba(164,123,54,.12),transparent 35%),
- linear-gradient(180deg,#06100d,#0a1512 55%,#07100d);color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100%}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:
- radial-gradient(circle at 20% 10%,#b99150 0 1px,transparent 1px),
- radial-gradient(circle at 80% 35%,#b99150 0 1px,transparent 1px);background-size:44px 44px,66px 66px}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#0d1116,#121821 35%,#0d1116);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+header{position:sticky;top:0;z-index:20;background:rgba(15,19,24,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1100px;margin:auto;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.brand h1{font-size:18px;margin:0;color:var(--accent2)}
+.brand p{font-size:12px;margin:2px 0 0;color:var(--muted)}
+.header-actions{display:flex;gap:8px;align-items:center}
 button,select,input{font:inherit}
-button{cursor:pointer}
-.app{max-width:560px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:92px}
-.screen{display:none;min-height:100vh;padding:18px 18px 104px}
-.screen.active{display:block}
-.brand{font-family:"Cormorant Garamond",serif;letter-spacing:.06em}
-.gold{color:var(--gold2)}
-.muted{color:var(--muted)}
-.hero{min-height:calc(100vh - 40px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:34px;padding:34px 22px 28px;background:
- linear-gradient(rgba(3,9,7,.35),rgba(3,9,7,.92)),
- radial-gradient(ellipse at 50% 54%,rgba(236,191,99,.55) 0 7%,rgba(154,111,45,.2) 18%,transparent 42%),
- linear-gradient(90deg,#07100d 0 12%,#14211b 13% 18%,#07110e 19% 81%,#14211b 82% 87%,#07100d 88% 100%)}
-.hero:before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:27%;width:62%;height:46%;border:2px solid rgba(197,156,83,.45);border-bottom:0;border-radius:48% 48% 0 0/30% 30% 0 0;box-shadow:0 0 55px rgba(216,170,82,.08) inset}
-.hero:after{content:"";position:absolute;left:50%;transform:translateX(-50%);top:32%;width:42%;height:39%;border-radius:50% 50% 0 0/28% 28% 0 0;background:linear-gradient(180deg,rgba(252,214,136,.34),rgba(118,80,28,.03));filter:blur(.2px)}
-.heroTop,.heroBottom{position:relative;z-index:2;text-align:center}
-.logo{font-size:52px;line-height:.9;margin-top:10px;color:#d2b274;text-shadow:0 0 24px rgba(181,139,73,.13)}
-.tag{margin-top:9px;font-family:"Cormorant Garamond",serif;font-size:24px}
-.juz{margin-top:8px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#9d8f75}
-.quran-stand{position:absolute;z-index:3;left:50%;transform:translateX(-50%);top:58%;font-size:64px;filter:drop-shadow(0 13px 16px #000);opacity:.9}
-.primary,.secondary{border-radius:18px;padding:15px 18px;border:1px solid rgba(222,184,108,.55);font-weight:700;letter-spacing:.06em}
-.primary{background:linear-gradient(180deg,#c19b58,#98723d);color:#171008;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 12px 28px rgba(0,0,0,.35)}
-.secondary{background:linear-gradient(180deg,rgba(20,35,29,.92),rgba(8,17,14,.92));color:#d7b878}
-.wide{width:100%}
-.header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 20px}
-.header h1{font-family:"Cormorant Garamond",serif;font-size:34px;margin:0;color:#d8bd87}
-.header small{color:var(--muted)}
-.arch-card{position:relative;background:linear-gradient(180deg,rgba(18,34,28,.96),rgba(9,19,16,.96));border:1px solid var(--line);border-radius:28px 28px 16px 16px;padding:22px;margin:14px 0;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.17)}
-.arch-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(194,153,79,.11);border-radius:24px 24px 12px 12px;pointer-events:none}
-.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:#aa9367}
-.big-number{font-family:"Cormorant Garamond",serif;font-size:64px;color:#d5b774;line-height:1}
-.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.mini{border:1px solid var(--line);background:#0c1814;border-radius:16px;padding:14px 10px;text-align:center}
-.mini b{display:block;color:#d3b172;font-size:20px}
-.tip{background:
- linear-gradient(135deg,rgba(219,192,140,.94),rgba(160,125,67,.93));
- color:var(--paperInk);border-radius:18px;padding:18px 18px 16px;box-shadow:0 12px 30px rgba(0,0,0,.25);position:relative;margin-top:18px}
-.tip:before{content:"✦";position:absolute;right:16px;top:12px;font-size:26px;opacity:.4}
-.tip h3{font-family:"Cormorant Garamond",serif;font-size:24px;margin:0 0 8px}
-.surah-list{display:grid;gap:9px}
-.surah{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);background:linear-gradient(180deg,#102019,#0b1713);border-radius:16px}
-.surah.active{box-shadow:0 0 0 1px #b58b47 inset;background:#16271f}
-.snum{width:40px;height:40px;border:1px solid rgba(195,154,80,.5);border-radius:12px;display:grid;place-items:center;color:#c3a365}
-.smeta{flex:1}
-.smeta b{display:block;font-family:"Cormorant Garamond",serif;font-size:20px}
-.ar-small{font-family:"Noto Naskh Arabic",serif;font-size:23px;color:#dfc591}
-.badge{font-size:10px;padding:5px 7px;border:1px solid var(--line);border-radius:999px;color:#b9a47c}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.field{background:#0d1a16;border:1px solid var(--line);border-radius:14px;padding:10px}
-.field label{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9f9279;margin-bottom:5px}
-.field select{width:100%;background:transparent;color:#e7d7b8;border:0;outline:0}
-.field select option{background:#0d1a16;color:#e7d7b8}
-.ayah-box{min-height:310px;border:1px solid var(--line);border-radius:30px 30px 18px 18px;background:
- radial-gradient(circle at 50% 12%,rgba(199,157,83,.08),transparent 30%),
- linear-gradient(180deg,#15251e,#0c1814);padding:28px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}
-.ayah-box:before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,166,96,.1);border-radius:24px 24px 14px 14px}
-.ayah{font-family:"Noto Naskh Arabic",serif;direction:rtl;font-size:38px;line-height:1.95;color:#f1e4ca;position:relative;z-index:2;transition:opacity .35s,filter .35s}
-.ayah.hidden{opacity:.05;filter:blur(7px)}
-.ayah-meta{font-size:12px;color:#a89a80;position:absolute;top:16px;left:0;right:0}
-.player{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:12px;background:#0b1713}
-.playerTop{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.playbtn{width:52px;height:52px;border-radius:50%;border:1px solid #b48a49;background:#151f1b;color:#d8b56e;font-size:20px}
-.pill{border:1px solid var(--line);border-radius:999px;padding:8px 10px;color:#cbb58d;font-size:12px;background:#0e1b17}
-.progress{height:4px;background:#223028;border-radius:999px;overflow:hidden;margin:12px 0 4px}
-.progress span{display:block;height:100%;background:#b99250;width:0}
-.reciters{display:grid;gap:10px}
-.reciter{padding:15px;border:1px solid var(--line);border-radius:16px;background:#0d1a16}
-.reciter.selected{box-shadow:0 0 0 1px #bd9756 inset}
-.reciter b{font-family:"Cormorant Garamond",serif;font-size:21px}
-.notice{font-size:12px;color:#a89b84;margin-top:8px}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);height:78px;padding:8px 9px max(8px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:rgba(6,15,12,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);z-index:20}
-.nav{border:0;background:transparent;color:#7f796b;font-size:10px}
-.nav span{display:block;font-size:21px;margin-bottom:2px}
-.nav.on{color:#d0ad69}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:end;justify-content:center;z-index:50;padding:18px}
-.modal.show{display:flex}
-.sheet{width:min(530px,100%);max-height:82vh;overflow:auto;border:1px solid rgba(205,163,88,.5);border-radius:30px 30px 18px 18px;background:#101d18;padding:22px;box-shadow:0 -15px 60px #000}
-.sheet h2{font-family:"Cormorant Garamond",serif;color:#d8b775;font-size:30px;margin:0 0 10px}
-.sheet .paper{background:linear-gradient(135deg,#ddc89f,#b99358);color:#302518;border-radius:18px;padding:18px;line-height:1.55}
-.close{float:right;background:transparent;color:#bda679;border:1px solid var(--line);border-radius:50%;width:34px;height:34px}
-.smallbtn{border:1px solid var(--line);background:#0b1713;color:#c7aa73;border-radius:12px;padding:9px 11px}
-.source{font-size:11px;color:#72634a;margin-top:10px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;background:#1b2a23;border:1px solid var(--line);color:#e4d3b4;padding:11px 16px;border-radius:14px;z-index:99;display:none;max-width:90%;text-align:center}
-.toast.show{display:block}
-@media(max-width:420px){.logo{font-size:46px}.ayah{font-size:34px}.grid3{gap:6px}.mini{padding:12px 5px}}
-
-/* ===== EveryAyah v2 — visual system closer to supplied references ===== */
-:root{--gold:#ad8143;--gold2:#d1b16d;--ink:#eee1c5;--paper:#cfb883}
-.hero{
- background:
-   linear-gradient(90deg,rgba(23,14,8,.90),transparent 15% 85%,rgba(23,14,8,.90)),
-   radial-gradient(ellipse at 50% 55%,rgba(244,194,100,.42) 0 8%,rgba(178,119,43,.14) 24%,transparent 48%),
-   linear-gradient(180deg,#030907,#07120e 54%,#080e0b)!important;
- border:1px solid rgba(196,151,77,.50)!important;
- box-shadow:inset 0 0 0 5px rgba(83,55,27,.20),0 24px 70px #000!important
-}
-.ref-arch{position:absolute;z-index:1;left:50%;top:24%;transform:translateX(-50%);width:70%;height:51%;
- border:2px solid rgba(188,143,70,.44);border-bottom:0;border-radius:50% 50% 0 0/27% 27% 0 0;
- box-shadow:0 0 0 9px rgba(49,31,17,.32),0 0 0 11px rgba(170,126,59,.10),inset 0 0 65px rgba(0,0,0,.55);
- background:radial-gradient(ellipse at 50% 58%,rgba(255,216,132,.34),rgba(152,95,32,.08) 38%,rgba(4,9,7,.40) 70%)}
-.ref-arch:before,.ref-arch:after{content:"";position:absolute;top:28%;bottom:0;width:15%;
- background:linear-gradient(90deg,#160f0a,#3a2616 36%,#1b120b 70%,#090806);border:1px solid rgba(184,139,68,.18)}
-.ref-arch:before{left:-14%}.ref-arch:after{right:-14%}
-.light-path{position:absolute;z-index:1;left:50%;top:56%;transform:translateX(-50%);width:46%;height:30%;
- clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);
- background:linear-gradient(180deg,rgba(255,215,125,.24),rgba(188,122,43,.08),transparent)}
-.lantern{position:absolute;z-index:6;top:43%;width:42px;height:88px}
-.lantern-left{left:7%}.lantern-right{right:7%}
-.lantern:before{content:"";position:absolute;left:19px;top:-29px;width:3px;height:30px;background:linear-gradient(#5a3c20,#b88745)}
-.lantern i{position:absolute;left:5px;top:8px;width:32px;height:49px;clip-path:polygon(18% 0,82% 0,100% 28%,78% 100%,22% 100%,0 28%);
- border:2px solid #a9783d;background:radial-gradient(circle at 50% 46%,rgba(255,223,150,.82),rgba(169,105,36,.28) 49%,rgba(7,13,10,.82) 75%);
- box-shadow:0 0 32px 10px rgba(233,171,73,.21)}
-.lantern i:after{content:"✦";position:absolute;left:0;right:0;top:13px;text-align:center;color:#765022;font-style:normal}
-.quran-stand{top:60%!important;width:102px!important;height:82px!important;font-size:0!important;background:none!important}
-.quran-stand:before,.quran-stand:after{content:"";position:absolute;top:0;width:49%;height:43px;border:1px solid #70512d;
- background:linear-gradient(160deg,#dfcf9f,#9c8050);box-shadow:0 13px 20px rgba(0,0,0,.38)}
-.quran-stand:before{left:1px;transform:skewY(8deg);border-radius:4px 0 3px 12px}
-.quran-stand:after{right:1px;transform:skewY(-8deg);border-radius:0 4px 12px 3px}
-.primary{border-radius:6px!important;background:linear-gradient(180deg,#c6a260,#92703b)!important}
-.arch-card,.player,.field,.surah,.reciter{border-radius:7px!important}
-.arch-card:after{content:"✦";position:absolute;left:50%;top:-9px;transform:translateX(-50%);color:#a77d41;background:#07110e;padding:0 8px}
-.tip{padding-left:70px!important;border-radius:5px!important;background:
- repeating-linear-gradient(0deg,rgba(78,54,27,.025) 0 1px,transparent 1px 4px),
- linear-gradient(135deg,#d8c397,#aa8752)!important}
-.tip-lamp{position:absolute;left:18px;top:22px;width:34px;height:52px}
-.tip-lamp:before{content:"";position:absolute;left:8px;top:8px;width:20px;height:31px;clip-path:polygon(20% 0,80% 0,100% 27%,78% 100%,22% 100%,0 27%);
- border:2px solid #745023;background:radial-gradient(circle,#f2ce83,#ae7938 48%,#54361c)}
-.tip-lamp:after{content:"";position:absolute;inset:-15px;border-radius:50%;background:radial-gradient(circle,rgba(255,207,111,.31),transparent 68%)}
-.tip-hint{font-size:10px;color:#655538;margin-top:9px}
-.ayah{font-weight:400!important;font-size:30px!important;line-height:2.15!important}
-.ayah.madani{font-family:"KFGQPC Uthmanic Script HAFS","Amiri Quran",serif!important;font-size:29px!important;font-weight:400!important}
-.ayah.amiri{font-family:"Amiri Quran",serif!important;font-size:30px!important;font-weight:400!important}
-.ayah.naskh{font-family:"Scheherazade New","Noto Naskh Arabic",serif!important;font-size:31px!important;font-weight:400!important}
-.ar-small{font-family:"Amiri Quran","Noto Naskh Arabic",serif!important;font-weight:400!important}
-.bottom{background:rgba(3,10,7,.97)!important}
-.nav span{border:1px solid rgba(176,134,67,.24);border-radius:5px;padding:5px}
-
+button{border:0;border-radius:12px;padding:10px 13px;background:var(--soft);color:var(--text);cursor:pointer}
+button.primary{background:linear-gradient(135deg,var(--accent),#c48d27);color:#17120a;font-weight:700}
+button.ghost{background:transparent;border:1px solid var(--line)}
+main{max-width:1100px;margin:auto;padding:18px 14px 110px}
+.hero{background:linear-gradient(145deg,rgba(227,179,75,.16),rgba(255,255,255,.03));border:1px solid rgba(227,179,75,.28);border-radius:20px;padding:18px;margin-bottom:16px}
+.hero h2{margin:0 0 8px;font-size:24px}.hero p{margin:6px 0;color:var(--muted)}
+.instructions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.tip{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px}.tip b{color:var(--accent2)}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:14px 0}.controls input,.controls select{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px}
+.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:8px;margin-bottom:12px}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel)}.tab.active{background:var(--accent);color:#19130a;border-color:var(--accent);font-weight:700}
+.section{margin-top:18px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.section-title h3{margin:0;font-size:18px}.count{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:linear-gradient(180deg,var(--card),#1b222c);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.num{color:var(--accent);font-weight:800;font-size:12px}.audio-btn{padding:8px 10px;border-radius:10px;background:#2a3542}
+.en{font-size:18px;font-weight:650;margin:10px 0 8px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.en .word{display:inline;border-radius:6px;padding:1px 2px}.en .word.active{background:rgba(227,179,75,.28);color:#ffe6a7}
+.ru{display:none;color:#d8e0e8;background:rgba(255,255,255,.04);border-left:3px solid var(--accent);padding:10px 12px;border-radius:8px;margin-top:10px}.ru.show{display:block}
+.meta{margin-top:10px;font-size:12px;color:var(--muted)}
+.translation-pop{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;width:min(94vw,650px);background:#10151b;border:1px solid var(--accent);border-radius:18px;padding:14px 16px;box-shadow:0 20px 50px rgba(0,0,0,.45);display:none}.translation-pop.show{display:block}.translation-pop .small{font-size:12px;color:var(--muted)}.translation-pop .big{font-size:18px;margin-top:4px}.translation-pop .close{position:absolute;right:8px;top:8px;padding:6px 9px}
+.fab{position:fixed;right:16px;bottom:18px;z-index:30;border-radius:50%;width:54px;height:54px;background:var(--accent);color:#181109;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.empty{display:none;text-align:center;color:var(--muted);padding:30px}
+@media(max-width:780px){.cards{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.instructions{grid-template-columns:1fr}.header-inner{align-items:flex-start}.header-actions{flex-direction:column}.hero h2{font-size:21px}.en{font-size:17px}}
 </style>
 </head>
 <body>
-<div class="app">
-
-<section id="cover" class="screen active">
-  <div class="hero">
-    <div class="ref-arch"></div>
-    <div class="light-path"></div>
-    <div class="lantern lantern-left"><i></i></div>
-    <div class="lantern lantern-right"><i></i></div>
-    <div class="heroTop">
-      <div class="logo brand">EveryAyah</div>
-      <div class="tag">Аят за аятом</div>
-      <div class="juz">30-й джуз · Juz ‘Amma</div>
-    </div>
-    <div class="quran-stand" aria-label="Открытый мусхаф"></div>
-    <div class="heroBottom">
-      <button class="primary wide" onclick="go('today')">ПРОДОЛЖИТЬ</button>
-      <div class="notice" id="resumeText">Спокойное возвращение к Корану</div>
+<header>
+  <div class="header-inner">
+    <div class="brand"><h1>Construction English Trainer</h1><p>Developed for Alikhan Dzuev</p></div>
+    <div class="header-actions">
+      <button id="speakAll" class="primary">▶ Озвучить раздел</button>
+      <button id="testVoice" class="ghost">🔊 Проверить голос</button>
+      <button id="stopSpeech" class="ghost">■ Стоп</button>
     </div>
   </div>
-</section>
+</header>
+<main>
+  <section class="hero">
+    <h2>Профессиональный английский для строительного интервью</h2>
+    <p>Расширенный курс: <b id="totalPhraseCount"></b> профессиональных фраз. Одно касание по слову — перевод слова. Два касания по предложению — перевод всего предложения. Кнопка динамика — озвучка.</p>
+    <div class="instructions">
+      <div class="tip"><b>1 касание</b><br>Перевод отдельного слова</div>
+      <div class="tip"><b>2 касания</b><br>Перевод полного предложения</div>
+      <div class="tip"><b>🔊 Аудио</b><br>Разборчивый английский голос</div>
+    </div>
+  </section>
 
-<section id="today" class="screen">
-  <div class="header"><div><small>EveryAyah</small><h1>Сегодня</h1></div><div class="gold">✦</div></div>
-  <div class="arch-card">
-    <div class="eyebrow">Новый материал</div>
-    <div class="row"><div><div class="big-number" id="todayCount">3</div><div>аята сегодня</div></div><button class="primary" onclick="go('surahs')">НАЧАТЬ</button></div>
-  </div>
-  <div class="grid3">
-    <div class="mini"><b id="revCount">0</b><span class="muted">повторить</span></div>
-    <div class="mini"><b id="surahProgress">0</b><span class="muted">сур начато</span></div>
-    <div class="mini"><b id="juzProgress">0%</b><span class="muted">30-й джуз</span></div>
-  </div>
-  <div class="tip" id="inlineTip" onclick="rotateInlineTip()">
-    <div class="tip-lamp"></div>
-    <h3 id="inlineTipTitle">Совет хифза</h3>
-    <div id="inlineTipText">После нового аята обязательно соединяйте его с предыдущим — так память удерживает не только слова, но и переход.</div>
-    <div class="tip-hint">Меняется автоматически · нажмите для следующего</div>
-  </div>
-</section>
-
-<section id="surahs" class="screen">
-  <div class="header"><div><small>30-й джуз</small><h1>Выберите суру</h1></div><button class="smallbtn" onclick="showSettings()">⚙</button></div>
-  <div class="surah-list" id="surahList"></div>
-</section>
-
-<section id="learn" class="screen">
-  <div class="header"><div><small id="learnSurahNo">Сура</small><h1 id="learnSurahName">—</h1></div><button class="smallbtn" onclick="go('surahs')">← Суры</button></div>
   <div class="controls">
-    <div class="field"><label>Повторов аята</label><select id="repeatSel"><option>1</option><option>3</option><option selected>5</option><option>7</option><option>10</option><option>15</option></select></div>
-    <div class="field"><label>Пауза</label><select id="pauseSel"><option value="0">Нет</option><option value="2">2 сек</option><option value="3">3 сек</option><option value="5" selected>5 сек</option><option value="10">10 сек</option></select></div>
-  </div>
-  <div class="field" style="margin:12px 0">
-    <label>Шрифт Корана</label>
-    <select id="fontSel">
-      <option value="madani" selected>Мединская пропись</option>
-      <option value="amiri">Amiri Quran</option>
-      <option value="naskh">Тонкий насх</option>
+    <input id="search" type="search" placeholder="Поиск: concrete, foundation, safety..." />
+    <select id="voiceSelect" aria-label="Выбор голоса"><option>Загрузка голосов...</option></select>
+    <select id="rateSelect" aria-label="Скорость речи">
+      <option value="0.75">Медленно</option>
+      <option value="0.88" selected>Нормально</option>
+      <option value="1">Быстро</option>
     </select>
   </div>
-  <div class="ayah-box">
-    <div class="ayah-meta" id="ayahMeta">Загрузка…</div>
-    <div class="ayah" id="ayahText">...</div>
-  </div>
-  <div class="player">
-    <div class="playerTop">
-      <button class="playbtn" id="playBtn" onclick="togglePlay()">▶</button>
-      <div>
-        <div class="pill" id="repeatPill">повтор 0 / 5</div>
-        <div class="notice" id="reciterLabel">Чтец</div>
-      </div>
-      <button class="smallbtn" onclick="toggleAyah()">Скрыть</button>
-    </div>
-    <div class="progress"><span id="audioProgress"></span></div>
-  </div>
-  <div class="controls">
-    <button class="secondary" onclick="prevAyah()">← Аят</button>
-    <button class="secondary" onclick="nextAyah()">Аят →</button>
-  </div>
-  <button class="primary wide" id="autoBtn" onclick="startAuto()">УЧИТЬ АВТОМАТИЧЕСКИ</button>
-  <div class="notice" style="text-align:center;margin-top:9px">Строго по порядку: текущий аят × заданное число повторов → пауза → следующий аят.</div>
-</section>
 
-<section id="repeat" class="screen">
-  <div class="header"><div><small>Закрепление</small><h1>Повторение</h1></div><div class="gold">◌</div></div>
-  <div class="arch-card" style="text-align:center">
-    <div style="font-size:54px;color:#c6a363">۞</div>
-    <h2 class="brand" style="font-size:30px;margin:8px 0">Сегодня повторяем</h2>
-    <p class="muted" id="repeatText">Пока нет сур в очереди. Начните изучение — система запомнит прогресс.</p>
-    <button class="primary" onclick="go('surahs')">ВЫБРАТЬ СУРУ</button>
-  </div>
-  <div class="tip">
-    <h3>Принцип</h3>
-    <div>Ни одна выученная сура не исчезает из повторения. Меняется только частота её возвращения.</div>
-  </div>
-</section>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+  <div class="empty" id="empty">Ничего не найдено.</div>
+</main>
 
-<section id="progress" class="screen">
-  <div class="header"><div><small>История пути</small><h1>Мой хифз</h1></div><div class="gold">◉</div></div>
-  <div class="grid3">
-    <div class="mini"><b id="pAyahs">0</b><span class="muted">аятов</span></div>
-    <div class="mini"><b id="pSurahs">0</b><span class="muted">сур</span></div>
-    <div class="mini"><b id="pSessions">0</b><span class="muted">занятий</span></div>
-  </div>
-  <div class="arch-card">
-    <div class="eyebrow">30-й джуз</div>
-    <div class="big-number" id="pPct">0%</div>
-    <div class="progress"><span id="pBar"></span></div>
-    <p class="muted">Прогресс сохраняется на устройстве. Здесь нет штрафов за пропуски — просто продолжайте с того места, где остановились.</p>
-  </div>
-</section>
-
-<section id="settings" class="screen">
-  <div class="header"><div><small>EveryAyah</small><h1>Настройки</h1></div><div class="gold">⚙</div></div>
-  <div class="arch-card">
-    <div class="eyebrow">Чтец</div>
-    <div class="reciters" id="reciters"></div>
-  </div>
-  <div class="arch-card">
-    <div class="eyebrow">Методика и источники</div>
-    <p class="muted">Практические рекомендации хифза показываются ненавязчиво между занятиями. Религиозные напоминания выводятся отдельно и только с указанием источника.</p>
-    <div class="row">
-      <button class="secondary" onclick="showMethod()">Путь хифза</button>
-      <button class="secondary" onclick="showSources()">Источники</button>
-    </div>
-  </div>
-</section>
-
-<nav class="bottom" id="nav" style="display:none">
-  <button class="nav" data-target="today" onclick="go('today')"><span>⌂</span>Сегодня</button>
-  <button class="nav" data-target="repeat" onclick="go('repeat')"><span>◌</span>Повторение</button>
-  <button class="nav" data-target="surahs" onclick="go('surahs')"><span>▤</span>Суры</button>
-  <button class="nav" data-target="progress" onclick="go('progress')"><span>◉</span>Мой хифз</button>
-  <button class="nav" data-target="settings" onclick="go('settings')"><span>⚙</span>Настройки</button>
-</nav>
+<div class="translation-pop" id="pop">
+  <button class="close" id="closePop">✕</button>
+  <div class="small" id="popSource"></div>
+  <div class="big" id="popTranslation"></div>
 </div>
-
-<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
-<div class="toast" id="toast"></div>
-<audio id="audio" preload="none"></audio>
+<button class="fab" id="topBtn" title="Наверх">↑</button>
 
 <script>
-const JUZ_START=78,JUZ_END=114;
-const FALLBACK=[
-[78,"Ан-Наба","النبأ",40],[79,"Ан-Назиат","النازعات",46],[80,"Абаса","عبس",42],[81,"Ат-Таквир","التكوير",29],
-[82,"Аль-Инфитар","الإنفطار",19],[83,"Аль-Мутаффифин","المطففين",36],[84,"Аль-Иншикак","الإنشقاق",25],[85,"Аль-Бурудж","البروج",22],
-[86,"Ат-Тарик","الطارق",17],[87,"Аль-Аля","الأعلى",19],[88,"Аль-Гашия","الغاشية",26],[89,"Аль-Фаджр","الفجر",30],
-[90,"Аль-Балад","البلد",20],[91,"Аш-Шамс","الشمس",15],[92,"Аль-Лейл","الليل",21],[93,"Ад-Духа","الضحى",11],
-[94,"Аш-Шарх","الشرح",8],[95,"Ат-Тин","التين",8],[96,"Аль-Аляк","العلق",19],[97,"Аль-Кадр","القدر",5],
-[98,"Аль-Баййина","البينة",8],[99,"Аз-Зальзаля","الزلزلة",8],[100,"Аль-Адият","العاديات",11],[101,"Аль-Кариа","القارعة",11],
-[102,"Ат-Такасур","التكاثر",8],[103,"Аль-Аср","العصر",3],[104,"Аль-Хумаза","الهمزة",9],[105,"Аль-Филь","الفيل",5],
-[106,"Курайш","قريش",4],[107,"Аль-Маун","الماعون",7],[108,"Аль-Каусар","الكوثر",3],[109,"Аль-Кафирун","الكافرون",6],
-[110,"Ан-Наср","النصر",3],[111,"Аль-Масад","المسد",5],[112,"Аль-Ихляс","الإخلاص",4],[113,"Аль-Фаляк","الفلق",5],[114,"Ан-Нас","الناس",6]
-].map(x=>({number:x[0],ru:x[1],arabic:x[2],ayahs:x[3]}));
+const DATA = [
+{
+ category:'Introduction', title:'1. Представление и опыт', items:[
+ ['My name is Alikhan, and I have more than fifteen years of experience in construction and building engineering.','Меня зовут Алихан, и у меня более пятнадцати лет опыта в строительстве и инженерии зданий.'],
+ ['I am a construction professional with strong practical and technical experience.','Я специалист в строительстве с большим практическим и техническим опытом.'],
+ ['My main area of expertise is full-cycle construction management.','Моя основная специализация — управление полным циклом строительства.'],
+ ['I have worked on multi-storey residential buildings, commercial properties, private houses and infrastructure facilities.','Я работал над многоэтажными жилыми домами, коммерческими объектами, частными домами и объектами инфраструктуры.'],
+ ['I understand both construction technology and project management.','Я понимаю как технологию строительства, так и управление проектами.'],
+ ['I can manage a project from an empty site to a completed and operational building.','Я могу управлять проектом от пустой площадки до завершённого и введённого в эксплуатацию здания.'],
+ ['I have worked in senior construction roles for many years.','Я много лет работал на руководящих должностях в строительстве.'],
+ ['My experience is based on real construction sites and real project challenges.','Мой опыт основан на реальных строительных площадках и реальных сложностях проектов.'],
+ ['I combine technical knowledge, practical experience and management skills.','Я совмещаю технические знания, практический опыт и управленческие навыки.'],
+ ['I am comfortable taking responsibility and making decisions.','Я уверенно беру на себя ответственность и принимаю решения.'] ]},
+{
+ category:'Full cycle', title:'2. Полный цикл строительства', items:[
+ ['I manage the complete construction process from start to finish.','Я управляю полным строительным процессом от начала до завершения.'],
+ ['The project starts with site preparation, surveying and excavation.','Проект начинается с подготовки площадки, геодезии и разработки грунта.'],
+ ['Then we prepare the base and construct the foundation.','Затем мы подготавливаем основание и устраиваем фундамент.'],
+ ['After that, we build the reinforced concrete frame.','После этого мы возводим железобетонный каркас.'],
+ ['The frame includes columns, walls, beams, slabs, stairs and lift shafts.','Каркас включает колонны, стены, балки, плиты, лестницы и лифтовые шахты.'],
+ ['When the frame is ready, we start masonry and external wall works.','Когда каркас готов, мы начинаем кладочные работы и устройство наружных стен.'],
+ ['Then we install the facade, roof and building engineering systems.','Затем мы монтируем фасад, кровлю и инженерные системы здания.'],
+ ['The final stages include finishing, testing, commissioning and handover.','Финальные этапы включают отделку, испытания, пусконаладку и сдачу объекта.'],
+ ['I control every major stage of the construction process.','Я контролирую каждый основной этап строительного процесса.'],
+ ['My responsibility continues until the building is ready for operation.','Моя ответственность продолжается до полной готовности здания к эксплуатации.'] ]},
+{
+ category:'Ground and foundation', title:'3. Земляные работы и фундамент', items:[
+ ['We begin with site clearance and temporary access roads.','Мы начинаем с расчистки площадки и устройства временных подъездных дорог.'],
+ ['Surveyors set out the building axes and levels.','Геодезисты выносят оси здания и высотные отметки.'],
+ ['We excavate the soil according to the project levels.','Мы разрабатываем грунт до проектных отметок.'],
+ ['We control the depth, dimensions and stability of the excavation pit.','Мы контролируем глубину, размеры и устойчивость котлована.'],
+ ['Weak soil must be removed or improved before foundation works.','Слабый грунт необходимо удалить или усилить до устройства фундамента.'],
+ ['The base is prepared with compacted sand and crushed stone layers.','Основание подготавливается уплотнёнными слоями песка и щебня.'],
+ ['Lean concrete provides a clean and level surface for reinforcement works.','Подбетонка создаёт чистую и ровную поверхность для армирования.'],
+ ['The foundation transfers the building load to the ground.','Фундамент передаёт нагрузку здания на грунт.'],
+ ['We use pile foundations when the upper soil layers are weak.','Мы используем свайные фундаменты, когда верхние слои грунта слабые.'],
+ ['The pile cap connects the piles into one structural system.','Ростверк объединяет сваи в единую конструктивную систему.'],
+ ['Waterproofing protects underground structures from moisture and groundwater.','Гидроизоляция защищает подземные конструкции от влаги и грунтовых вод.'],
+ ['Drainage reduces water pressure around the foundation.','Дренаж уменьшает давление воды вокруг фундамента.'] ]},
+{
+ category:'Concrete frame', title:'4. Монолитный железобетон', items:[
+ ['I have strong practical experience in monolithic reinforced concrete construction.','У меня большой практический опыт в монолитном железобетонном строительстве.'],
+ ['The main structure is cast directly on the construction site.','Основная конструкция бетонируется непосредственно на строительной площадке.'],
+ ['We install reinforcement according to the structural drawings.','Мы устанавливаем арматуру согласно конструктивным чертежам.'],
+ ['We check bar diameter, spacing, lap length and concrete cover.','Мы проверяем диаметр арматуры, шаг, длину нахлёста и защитный слой бетона.'],
+ ['The reinforcement cage must be stable before concrete pouring.','Арматурный каркас должен быть устойчивым до заливки бетона.'],
+ ['Formwork must be level, aligned and strong enough for fresh concrete pressure.','Опалубка должна быть ровной, выверенной и достаточно прочной для давления свежего бетона.'],
+ ['Before pouring, I check reinforcement, formwork, openings and embedded parts.','Перед заливкой я проверяю арматуру, опалубку, проёмы и закладные детали.'],
+ ['Concrete pouring should be continuous whenever possible.','Бетонирование по возможности должно выполняться непрерывно.'],
+ ['Concrete vibration removes trapped air and improves compaction.','Вибрирование бетона удаляет воздух и улучшает уплотнение.'],
+ ['Concrete curing is necessary for proper strength development.','Уход за бетоном необходим для правильного набора прочности.'],
+ ['We remove formwork only after the concrete reaches sufficient strength.','Мы снимаем опалубку только после набора бетоном достаточной прочности.'],
+ ['I inspect the concrete surface for cracks, voids and honeycombing.','Я проверяю поверхность бетона на трещины, пустоты и раковины.'],
+ ['Columns transfer vertical loads to the foundation.','Колонны передают вертикальные нагрузки на фундамент.'],
+ ['Shear walls and the structural core resist horizontal loads.','Диафрагмы жёсткости и ядро воспринимают горизонтальные нагрузки.'],
+ ['Floor slabs transfer loads to walls, beams and columns.','Плиты перекрытия передают нагрузки на стены, балки и колонны.'] ]},
+{
+ category:'Masonry facade roof', title:'5. Кладка, фасад и кровля', items:[
+ ['Masonry works begin after the structural frame is ready.','Кладочные работы начинаются после готовности несущего каркаса.'],
+ ['Partition walls divide the internal space and usually do not carry structural loads.','Перегородки разделяют внутреннее пространство и обычно не несут конструктивную нагрузку.'],
+ ['External walls protect the building from weather and heat loss.','Наружные стены защищают здание от погоды и теплопотерь.'],
+ ['I coordinate masonry openings with engineering systems.','Я согласовываю проёмы в кладке с инженерными системами.'],
+ ['The facade must be technically reliable and visually accurate.','Фасад должен быть технически надёжным и визуально аккуратным.'],
+ ['A ventilated facade includes brackets, profiles, insulation, an air gap and cladding.','Вентилируемый фасад включает кронштейны, профили, утеплитель, воздушный зазор и облицовку.'],
+ ['Mineral wool reduces heat loss and improves fire safety.','Минеральная вата уменьшает теплопотери и повышает пожарную безопасность.'],
+ ['The air gap helps remove moisture from the facade system.','Воздушный зазор помогает удалять влагу из фасадной системы.'],
+ ['The roof protects the building from rain, snow and wind.','Кровля защищает здание от дождя, снега и ветра.'],
+ ['A flat roof must have the correct slope toward the drains.','Плоская кровля должна иметь правильный уклон к водоприёмным воронкам.'],
+ ['The roofing system includes a vapour barrier, insulation and waterproofing membrane.','Кровельная система включает пароизоляцию, утеплитель и гидроизоляционную мембрану.'],
+ ['All membrane joints and roof penetrations must be watertight.','Все стыки мембраны и проходки через кровлю должны быть герметичными.'],
+ ['We test the roof before final acceptance.','Мы испытываем кровлю перед окончательной приёмкой.'] ]},
+{
+ category:'Engineering', title:'6. Инженерные системы здания', items:[
+ ['I have extensive experience in building engineering systems.','У меня большой опыт работы с инженерными системами зданий.'],
+ ['I manage water supply, drainage, heating, ventilation and air conditioning.','Я управляю системами водоснабжения, канализации, отопления, вентиляции и кондиционирования.'],
+ ['I also work with electrical power, fire protection and low-current systems.','Я также работаю с электроснабжением, пожарной защитой и слаботочными системами.'],
+ ['Engineering systems must be coordinated before installation.','Инженерные системы необходимо согласовать до начала монтажа.'],
+ ['Pipes, ducts and cable trays must not conflict with structural elements.','Трубы, воздуховоды и кабельные лотки не должны конфликтовать с конструктивными элементами.'],
+ ['We prepare openings and sleeves before concrete pouring.','Мы предусматриваем проёмы и гильзы до заливки бетона.'],
+ ['The ventilation system supplies fresh air and removes polluted air.','Система вентиляции подаёт свежий воздух и удаляет загрязнённый воздух.'],
+ ['Smoke extraction is important for fire safety in underground parking areas.','Дымоудаление важно для пожарной безопасности подземных паркингов.'],
+ ['The electrical system includes power supply, distribution boards and backup power.','Электрическая система включает электроснабжение, распределительные щиты и резервное питание.'],
+ ['Fire alarm and access control systems must be tested before handover.','Системы пожарной сигнализации и контроля доступа должны быть испытаны до сдачи.'],
+ ['Commissioning confirms that the systems operate correctly.','Пусконаладка подтверждает, что системы работают правильно.'] ]},
+{
+ category:'Management', title:'7. Управление и координация', items:[
+ ['I coordinate designers, engineers, subcontractors, suppliers and construction crews.','Я координирую проектировщиков, инженеров, субподрядчиков, поставщиков и строительные бригады.'],
+ ['I define work areas, priorities, responsibilities and deadlines.','Я определяю рабочие зоны, приоритеты, ответственность и сроки.'],
+ ['I make sure that one contractor does not block another.','Я слежу за тем, чтобы один подрядчик не мешал другому.'],
+ ['I control the construction schedule, quality, cost, materials and safety.','Я контролирую график строительства, качество, стоимость, материалы и безопасность.'],
+ ['I compare actual progress with the approved schedule.','Я сравниваю фактический прогресс с утверждённым графиком.'],
+ ['I identify critical activities that can affect the project deadline.','Я выявляю критические работы, которые могут повлиять на срок проекта.'],
+ ['I organize material deliveries according to the work sequence.','Я организую поставки материалов согласно последовательности работ.'],
+ ['I regularly inspect the site and check the quality of completed work.','Я регулярно проверяю объект и качество выполненных работ.'],
+ ['I review drawings, quantities, reports and technical documentation.','Я проверяю чертежи, объёмы, отчёты и техническую документацию.'],
+ ['I communicate clearly with both management and site workers.','Я понятно общаюсь как с руководством, так и с рабочими на площадке.'],
+ ['My task is to keep the whole construction process under control.','Моя задача — держать весь строительный процесс под контролем.'] ]},
+{
+ category:'Problem solving', title:'8. Решение проблем и качество', items:[
+ ['When a problem appears, I first collect the facts.','Когда возникает проблема, я сначала собираю факты.'],
+ ['Then I identify the real cause, not only the visible defect.','Затем я определяю настоящую причину, а не только видимый дефект.'],
+ ['I discuss possible solutions with the relevant engineers and contractors.','Я обсуждаю возможные решения с соответствующими инженерами и подрядчиками.'],
+ ['I choose a safe, practical and cost-effective solution.','Я выбираю безопасное, практичное и экономически эффективное решение.'],
+ ['I prefer to prevent defects instead of repairing them later.','Я предпочитаю предотвращать дефекты, а не исправлять их позже.'],
+ ['Quality control must be part of every construction stage.','Контроль качества должен быть частью каждого этапа строительства.'],
+ ['I do not accept work that does not meet the project requirements.','Я не принимаю работы, которые не соответствуют требованиям проекта.'],
+ ['Every serious defect must be recorded, corrected and inspected again.','Каждый серьёзный дефект должен быть зафиксирован, устранён и повторно проверен.'],
+ ['Good planning prevents many technical and organizational problems.','Хорошее планирование предотвращает множество технических и организационных проблем.'],
+ ['My decisions are based on safety, technical logic and practical results.','Мои решения основаны на безопасности, технической логике и практическом результате.'] ]},
+{
+ category:'Strengths', title:'9. Сильные стороны для интервью', items:[
+ ['My main strength is that I understand the building as one complete system.','Моя главная сильная сторона в том, что я понимаю здание как единую систему.'],
+ ['I understand how structural, architectural and engineering systems affect each other.','Я понимаю, как конструктивные, архитектурные и инженерные системы влияют друг на друга.'],
+ ['I can see risks before they become serious problems.','Я могу увидеть риски до того, как они станут серьёзными проблемами.'],
+ ['I am strong in both technical work and team coordination.','Я силён как в технической работе, так и в координации команды.'],
+ ['I can work effectively under pressure and tight deadlines.','Я могу эффективно работать под давлением и при сжатых сроках.'],
+ ['I focus on safety, quality, deadlines and practical results.','Я сосредоточен на безопасности, качестве, сроках и практическом результате.'],
+ ['I am ready to learn new standards and adapt to a new working environment.','Я готов изучать новые стандарты и адаптироваться к новой рабочей среде.'],
+ ['I am ready to bring my experience to larger international projects.','Я готов применять свой опыт в более крупных международных проектах.'],
+ ['I want to grow professionally and contribute real value to the company.','Я хочу профессионально расти и приносить компании реальную пользу.'],
+ ['I believe my practical experience can strengthen your project team.','Я считаю, что мой практический опыт может усилить вашу проектную команду.'] ]},
+{
+ category:'Interview answers', title:'10. Готовые ответы на интервью', items:[
+ ['I have more than fifteen years of experience in full-cycle construction.','У меня более пятнадцати лет опыта в строительстве полного цикла.'],
+ ['My main experience is in multi-storey residential buildings and building engineering systems.','Мой основной опыт связан с многоэтажными жилыми домами и инженерными системами зданий.'],
+ ['I manage projects from excavation and foundations to finishing and handover.','Я управляю проектами от разработки грунта и фундаментов до отделки и сдачи.'],
+ ['I coordinate all major contractors and control quality, schedule and safety.','Я координирую всех основных подрядчиков и контролирую качество, график и безопасность.'],
+ ['I am looking for an opportunity to work on larger international projects.','Я ищу возможность работать над более крупными международными проектами.'],
+ ['I am ready to start with an adaptation period and prove my value through results.','Я готов начать с адаптационного периода и доказать свою ценность результатами.'],
+ ['My English is still developing, but my technical experience is strong.','Мой английский ещё развивается, но мой технический опыт сильный.'],
+ ['I learn quickly, and I am actively improving my professional English.','Я быстро учусь и активно улучшаю свой профессиональный английский.'],
+ ['I can explain technical problems clearly and make practical decisions.','Я могу понятно объяснять технические проблемы и принимать практические решения.'],
+ ['My goal is to become a valuable long-term member of the project team.','Моя цель — стать ценным долгосрочным участником проектной команды.'] ]},
+{"category": "Planning", "title": "11. Планирование проекта", "items": [["Before starting the work, I review the drawings, specifications and construction schedule.", "Перед началом работ я изучаю чертежи, спецификации и график строительства."], ["I divide the project into clear stages and work packages.", "Я разделяю проект на понятные этапы и рабочие пакеты."], ["I identify critical activities that can affect the final deadline.", "Я определяю критические работы, которые могут повлиять на конечный срок."], ["I plan labour, materials and equipment for each stage.", "Я планирую рабочую силу, материалы и технику для каждого этапа."], ["I check that the required materials are available before the work begins.", "Я проверяю наличие необходимых материалов до начала работ."], ["I prepare short-term plans for the next week and the next month.", "Я составляю краткосрочные планы на следующую неделю и следующий месяц."], ["I compare planned progress with actual progress on site.", "Я сравниваю плановый ход работ с фактическим прогрессом на объекте."], ["If there is a delay, I prepare a recovery plan.", "Если возникает задержка, я разрабатываю план наверстывания графика."], ["Good planning helps us avoid downtime and unnecessary costs.", "Хорошее планирование помогает избежать простоев и лишних затрат."], ["I always keep the main project priorities visible to the team.", "Я всегда держу основные приоритеты проекта понятными для команды."]]},
+{"category": "Excavation advanced", "title": "12. Котлован и подготовка основания", "items": [["We check the excavation boundaries before the machines start working.", "Мы проверяем границы котлована до начала работы техники."], ["The excavation depth must match the approved design level.", "Глубина котлована должна соответствовать утверждённой проектной отметке."], ["We protect the excavation slopes from collapse and erosion.", "Мы защищаем откосы котлована от обрушения и размыва."], ["Groundwater must be controlled during excavation works.", "Грунтовые воды необходимо контролировать во время земляных работ."], ["We organize temporary drainage to keep the excavation dry.", "Мы организуем временный водоотвод, чтобы котлован оставался сухим."], ["Soft or unsuitable soil must be removed and replaced.", "Слабый или непригодный грунт необходимо удалить и заменить."], ["The sand and crushed stone layers are placed in stages.", "Песчаные и щебёночные слои укладываются поэтапно."], ["Each layer is compacted and checked before the next layer is placed.", "Каждый слой уплотняется и проверяется до укладки следующего слоя."], ["We check the compaction results with field tests.", "Мы проверяем качество уплотнения полевыми испытаниями."], ["A stable base is essential for a reliable foundation.", "Устойчивое основание необходимо для надёжного фундамента."]]},
+{"category": "Foundation advanced", "title": "13. Фундамент и подземная часть", "items": [["The foundation system is selected according to soil conditions and building loads.", "Система фундамента выбирается с учётом грунтовых условий и нагрузок здания."], ["We check pile positions, diameters and depths before acceptance.", "Мы проверяем положение, диаметры и глубины свай перед приёмкой."], ["The pile heads are prepared before the pile cap is reinforced.", "Оголовки свай подготавливаются до армирования ростверка."], ["The foundation reinforcement must be installed according to the structural drawings.", "Армирование фундамента должно выполняться согласно конструктивным чертежам."], ["All sleeves and embedded parts must be installed before concreting.", "Все гильзы и закладные детали должны быть установлены до бетонирования."], ["We check waterproofing continuity at joints and corners.", "Мы проверяем непрерывность гидроизоляции в стыках и углах."], ["The underground walls must be protected before backfilling.", "Подземные стены необходимо защитить до обратной засыпки."], ["Backfilling is carried out in layers with proper compaction.", "Обратная засыпка выполняется послойно с правильным уплотнением."], ["We prevent heavy equipment from damaging the waterproofing.", "Мы не допускаем повреждения гидроизоляции тяжёлой техникой."], ["The underground structure must remain dry and stable during operation.", "Подземная часть здания должна оставаться сухой и устойчивой в эксплуатации."]]},
+{"category": "Rebar", "title": "14. Арматурные работы", "items": [["I check the reinforcement diameter, spacing and quantity.", "Я проверяю диаметр, шаг и количество арматуры."], ["The reinforcement must be clean and free from heavy rust.", "Арматура должна быть чистой и без сильной коррозии."], ["The lap length must meet the structural design requirements.", "Длина нахлёста должна соответствовать требованиям конструктивного проекта."], ["Mechanical couplers are used where long laps are not practical.", "Механические муфты используются там, где длинные нахлёсты неудобны."], ["We install additional reinforcement around openings and supports.", "Мы устанавливаем дополнительную арматуру вокруг проёмов и опор."], ["The top and bottom reinforcement layers must be properly supported.", "Верхний и нижний слои арматуры должны быть правильно зафиксированы."], ["Concrete cover blocks keep the reinforcement in the correct position.", "Фиксаторы защитного слоя удерживают арматуру в правильном положении."], ["The reinforcement cage must remain stable during concrete pouring.", "Арматурный каркас должен оставаться устойчивым во время бетонирования."], ["We inspect all reinforcement before closing the formwork.", "Мы проверяем всю арматуру до закрытия опалубки."], ["Any change in reinforcement must be approved by the structural engineer.", "Любое изменение армирования должно быть согласовано с конструктором."]]},
+{"category": "Formwork", "title": "15. Опалубочные работы", "items": [["The formwork must be strong, stable and correctly aligned.", "Опалубка должна быть прочной, устойчивой и правильно выровненной."], ["We check dimensions, levels and verticality before pouring concrete.", "Перед заливкой бетона мы проверяем размеры, отметки и вертикальность."], ["All formwork joints must be tight to prevent cement leakage.", "Все стыки опалубки должны быть плотными, чтобы не допустить утечки цементного молока."], ["The formwork surface must be clean before concreting.", "Поверхность опалубки должна быть чистой перед бетонированием."], ["Release agent is applied evenly and in a thin layer.", "Смазка для опалубки наносится равномерным тонким слоем."], ["Temporary supports must be installed according to the formwork design.", "Временные стойки должны устанавливаться согласно проекту опалубки."], ["We do not remove the supports too early.", "Мы не снимаем стойки слишком рано."], ["The stripping time depends on concrete strength and structural conditions.", "Срок распалубки зависит от прочности бетона и условий работы конструкции."], ["Damaged formwork panels must be repaired or replaced.", "Повреждённые щиты опалубки необходимо отремонтировать или заменить."], ["Good formwork improves both safety and concrete quality.", "Качественная опалубка повышает безопасность и качество бетона."]]},
+{"category": "Concrete advanced", "title": "16. Бетонирование и контроль бетона", "items": [["Before pouring, we confirm the concrete grade and required volume.", "Перед заливкой мы подтверждаем класс бетона и необходимый объём."], ["Concrete delivery must follow the agreed pouring sequence.", "Поставка бетона должна соответствовать согласованной последовательности бетонирования."], ["We check the delivery ticket for every concrete truck.", "Мы проверяем накладную каждого автобетоносмесителя."], ["The concrete must be placed without unnecessary delays.", "Бетон необходимо укладывать без лишних задержек."], ["We vibrate the concrete carefully to remove trapped air.", "Мы аккуратно вибрируем бетон, чтобы удалить захваченный воздух."], ["Over-vibration can cause segregation of the concrete mix.", "Чрезмерное вибрирование может вызвать расслоение бетонной смеси."], ["The slab surface is levelled immediately after pouring.", "Поверхность плиты выравнивается сразу после заливки."], ["Fresh concrete must be protected from heat, wind and rapid drying.", "Свежий бетон необходимо защищать от жары, ветра и быстрого высыхания."], ["We take concrete samples for laboratory strength testing.", "Мы отбираем образцы бетона для лабораторного испытания прочности."], ["If concrete quality is doubtful, we stop and investigate before continuing.", "Если качество бетона вызывает сомнение, мы останавливаемся и проводим проверку до продолжения работ."]]},
+{"category": "Structure", "title": "17. Несущий каркас здания", "items": [["The structural frame carries the main loads of the building.", "Несущий каркас воспринимает основные нагрузки здания."], ["Columns transfer vertical loads from the slabs to the foundation.", "Колонны передают вертикальные нагрузки от перекрытий на фундамент."], ["Shear walls resist wind and seismic forces.", "Диафрагмы жёсткости воспринимают ветровые и сейсмические воздействия."], ["The building core provides overall stability.", "Ядро жёсткости обеспечивает общую устойчивость здания."], ["The slab must be checked for bending, shear and punching.", "Плиту необходимо проверять на изгиб, срез и продавливание."], ["Openings near columns require special structural attention.", "Проёмы возле колонн требуют особого внимания конструктора."], ["We control floor levels throughout the whole building.", "Мы контролируем высотные отметки этажей по всему зданию."], ["We check the vertical alignment of columns and walls on every floor.", "Мы проверяем вертикальность колонн и стен на каждом этаже."], ["The structural elements must work together as one system.", "Конструктивные элементы должны работать вместе как единая система."], ["Small site errors can create serious problems on the upper floors.", "Небольшие ошибки на площадке могут создать серьёзные проблемы на верхних этажах."]]},
+{"category": "Masonry advanced", "title": "18. Кладка и перегородки", "items": [["Masonry works start after the concrete frame reaches the required condition.", "Кладочные работы начинаются после достижения железобетонным каркасом требуемого состояния."], ["We mark the wall lines before laying the first course.", "Мы размечаем линии стен перед кладкой первого ряда."], ["The first course must be level because it affects the whole wall.", "Первый ряд должен быть ровным, потому что от него зависит вся стена."], ["Walls must be connected to the structural frame correctly.", "Стены должны быть правильно связаны с несущим каркасом."], ["We leave the required gaps below slabs to allow building movement.", "Мы оставляем необходимые зазоры под перекрытиями для учёта деформаций здания."], ["Openings for doors and engineering systems must match the drawings.", "Проёмы для дверей и инженерных систем должны соответствовать чертежам."], ["Lintels must be installed with the correct bearing length.", "Перемычки должны устанавливаться с правильной длиной опирания."], ["The wall surface must be straight, level and plumb.", "Поверхность стены должна быть прямой, ровной и вертикальной."], ["We protect fresh masonry from impact and excessive moisture.", "Мы защищаем свежую кладку от ударов и избыточной влаги."], ["Poor coordination can lead to unnecessary cutting of finished walls.", "Плохая координация может привести к ненужной штробе и резке готовых стен."]]},
+{"category": "Facade advanced", "title": "19. Фасад и наружный контур", "items": [["The facade protects the building and creates its final appearance.", "Фасад защищает здание и формирует его окончательный внешний вид."], ["We check the base wall before installing facade brackets.", "Мы проверяем основание стены перед монтажом фасадных кронштейнов."], ["All anchors must be suitable for the actual wall material.", "Все анкеры должны соответствовать фактическому материалу стены."], ["Mineral wool boards must be installed without open gaps.", "Плиты минеральной ваты должны устанавливаться без открытых зазоров."], ["Wind protection must be continuous and properly fixed.", "Ветрозащитный слой должен быть непрерывным и правильно закреплённым."], ["The ventilation gap must remain open from bottom to top.", "Вентиляционный зазор должен оставаться открытым снизу доверху."], ["Facade panels must be aligned with even joints.", "Фасадные панели должны быть выровнены с одинаковыми швами."], ["We pay special attention to corners, windows and expansion joints.", "Мы уделяем особое внимание углам, окнам и деформационным швам."], ["Water must not enter behind the facade system.", "Вода не должна проникать за фасадную систему."], ["A good facade must be durable, safe and easy to maintain.", "Хороший фасад должен быть долговечным, безопасным и удобным в обслуживании."]]},
+{"category": "Roof advanced", "title": "20. Кровля и защита от воды", "items": [["The roof system must protect the building in all weather conditions.", "Кровельная система должна защищать здание при любых погодных условиях."], ["The roof slope directs rainwater toward the drainage outlets.", "Уклон кровли направляет дождевую воду к водоприёмным воронкам."], ["Low points can cause standing water and future leaks.", "Пониженные участки могут вызвать застой воды и будущие протечки."], ["The vapour barrier must be continuous under the insulation.", "Пароизоляция должна быть непрерывной под утеплителем."], ["Roof insulation must have the required thickness and compressive strength.", "Кровельный утеплитель должен иметь необходимую толщину и прочность на сжатие."], ["Membrane joints are welded and checked carefully.", "Стыки мембраны свариваются и тщательно проверяются."], ["All penetrations and parapet connections are critical areas.", "Все проходки и примыкания к парапетам являются критическими зонами."], ["We test the drainage system before final acceptance.", "Мы испытываем систему водоотведения до окончательной приёмки."], ["We inspect the roof after heavy rain to find weak points.", "Мы проверяем кровлю после сильного дождя, чтобы выявить слабые места."], ["The cause of a leak may be far from the visible wet area.", "Причина протечки может находиться далеко от видимого мокрого участка."]]},
+{"category": "MEP coordination", "title": "21. Координация инженерных систем", "items": [["Engineering systems must be coordinated before installation starts.", "Инженерные системы необходимо согласовать до начала монтажа."], ["We check the routes of pipes, ducts, cable trays and equipment.", "Мы проверяем трассы труб, воздуховодов, кабельных лотков и оборудования."], ["Large ventilation ducts usually require the most space.", "Большие вентиляционные воздуховоды обычно требуют больше всего пространства."], ["Gravity drainage pipes need the correct slope.", "Самотечные канализационные трубы требуют правильного уклона."], ["Electrical cable trays must remain accessible for maintenance.", "Электрические кабельные лотки должны оставаться доступными для обслуживания."], ["We coordinate equipment access before closing ceilings and shafts.", "Мы согласовываем доступ к оборудованию до закрытия потолков и шахт."], ["Fire protection systems must not conflict with other services.", "Системы пожарной защиты не должны конфликтовать с другими инженерными сетями."], ["All wall and slab penetrations must be sealed correctly.", "Все проходки через стены и перекрытия должны быть правильно заделаны."], ["Testing must be completed before finishing works hide the systems.", "Испытания необходимо завершить до того, как отделка закроет инженерные системы."], ["Good coordination saves time, money and space.", "Хорошая координация экономит время, деньги и пространство."]]},
+{"category": "Safety", "title": "22. Безопасность на площадке", "items": [["Safety is a daily responsibility, not only a formal requirement.", "Безопасность — это ежедневная ответственность, а не только формальное требование."], ["Every worker must use the required personal protective equipment.", "Каждый работник должен использовать необходимые средства индивидуальной защиты."], ["Work at height requires safe access and fall protection.", "Работа на высоте требует безопасного доступа и защиты от падения."], ["Open edges and floor openings must be protected.", "Открытые края и проёмы в перекрытиях должны быть ограждены."], ["Lifting operations must be planned and controlled.", "Подъёмные операции должны быть спланированы и контролироваться."], ["Only trained workers should operate construction equipment.", "Строительной техникой должны управлять только обученные работники."], ["We keep access roads and emergency routes clear.", "Мы держим подъездные пути и аварийные маршруты свободными."], ["Unsafe work must be stopped immediately.", "Опасная работа должна быть немедленно остановлена."], ["Near misses must be reported and investigated.", "Опасные случаи без последствий должны фиксироваться и расследоваться."], ["A safe site is usually also a well-organized site.", "Безопасная площадка обычно является и хорошо организованной площадкой."]]},
+{"category": "Documents", "title": "23. Чертежи и документация", "items": [["I review architectural, structural and engineering drawings.", "Я изучаю архитектурные, конструктивные и инженерные чертежи."], ["The latest approved revision must be used on site.", "На площадке должна использоваться последняя утверждённая редакция."], ["I check dimensions and levels before giving instructions to the team.", "Я проверяю размеры и отметки до выдачи указаний команде."], ["Any difference between drawings must be clarified before construction.", "Любое расхождение между чертежами необходимо уточнить до выполнения работ."], ["Site changes must be recorded and approved.", "Изменения на площадке должны фиксироваться и согласовываться."], ["As-built drawings show the actual installed condition.", "Исполнительные чертежи показывают фактически выполненное положение."], ["Inspection records confirm the quality of hidden works.", "Акты освидетельствования подтверждают качество скрытых работ."], ["Material certificates must be checked and stored.", "Сертификаты на материалы необходимо проверять и хранить."], ["Daily reports help track labour, equipment and progress.", "Ежедневные отчёты помогают отслеживать людей, технику и ход работ."], ["Clear documentation protects both the project and the company.", "Понятная документация защищает и проект, и компанию."]]},
+{"category": "Leadership", "title": "24. Руководство командой", "items": [["I give clear tasks and confirm that everyone understands them.", "Я ставлю понятные задачи и убеждаюсь, что все их понимают."], ["I explain not only what to do, but also why it is important.", "Я объясняю не только что делать, но и почему это важно."], ["I set priorities when several problems appear at the same time.", "Я расставляю приоритеты, когда одновременно возникает несколько проблем."], ["I expect discipline, but I also listen to practical feedback from workers.", "Я требую дисциплину, но также прислушиваюсь к практической обратной связи от рабочих."], ["I solve conflicts before they affect progress.", "Я решаю конфликты до того, как они повлияют на ход работ."], ["I support strong workers and help weaker workers improve.", "Я поддерживаю сильных работников и помогаю слабым улучшить результат."], ["I make decisions quickly when the situation is clear.", "Я быстро принимаю решения, когда ситуация понятна."], ["For complex issues, I involve the right specialists.", "Для сложных вопросов я привлекаю нужных специалистов."], ["I remain calm and focused during difficult situations.", "Я сохраняю спокойствие и концентрацию в сложных ситуациях."], ["A good manager creates order, clarity and responsibility.", "Хороший руководитель создаёт порядок, ясность и ответственность."]]},
+{"category": "Dubai interview", "title": "25. Интервью и адаптационный период", "items": [["I am interested in joining an international construction company.", "Я заинтересован в работе в международной строительной компании."], ["I want to learn your standards and working methods.", "Я хочу изучить ваши стандарты и методы работы."], ["I understand that I may need an adaptation period.", "Я понимаю, что мне может понадобиться адаптационный период."], ["During this period, I am ready to learn quickly and prove myself through results.", "В этот период я готов быстро учиться и доказывать свою ценность результатами."], ["My spoken English is still developing, but my technical knowledge is strong.", "Мой разговорный английский ещё развивается, но мои технические знания сильные."], ["I can understand drawings, construction logic and site processes very well.", "Я очень хорошо понимаю чертежи, логику строительства и процессы на площадке."], ["I am improving my listening and speaking every day.", "Я ежедневно улучшаю понимание речи и разговорный английский."], ["I am ready to begin with practical responsibilities and grow step by step.", "Я готов начать с практических обязанностей и расти шаг за шагом."], ["My goal is to become a reliable long-term member of the team.", "Моя цель — стать надёжным долгосрочным членом команды."], ["I believe my experience can bring real value to your projects.", "Я считаю, что мой опыт может принести реальную пользу вашим проектам."]]},
+{"category": "Site communication", "title": "26. Повседневные фразы на объекте", "items": [["Please check this area before the concrete arrives.", "Пожалуйста, проверьте этот участок до прибытия бетона."], ["We need to finish this work before the next contractor starts.", "Нам нужно закончить эту работу до выхода следующего подрядчика."], ["This dimension does not match the drawing.", "Этот размер не соответствует чертежу."], ["Do not continue until the engineer confirms the solution.", "Не продолжайте, пока инженер не подтвердит решение."], ["Please show me the latest approved drawing.", "Пожалуйста, покажите мне последний утверждённый чертёж."], ["We need more workers in this area today.", "Сегодня нам нужно больше рабочих на этом участке."], ["The material delivery is late and it is affecting the schedule.", "Поставка материала задерживается, и это влияет на график."], ["Please protect the finished work from damage.", "Пожалуйста, защитите выполненную работу от повреждений."], ["We will inspect the work again after the correction.", "Мы повторно проверим работу после устранения замечания."], ["Let us agree on the plan for tomorrow.", "Давайте согласуем план на завтра."]]}
+,{
+ category:'Advanced interview', title:'27. Расширенные фразы для интервью', items:[
+ ['I take responsibility for the result, not only for the activity.','Я отвечаю за результат, а не только за выполнение отдельной работы.'],
+ ['I can quickly understand the current condition of a construction site.','Я могу быстро понять текущее состояние строительной площадки.'],
+ ['I identify the main risks before I prepare the work plan.','Я определяю основные риски до составления плана работ.'],
+ ['I divide complex work into clear and manageable stages.','Я разделяю сложную работу на понятные и управляемые этапы.'],
+ ['I set clear priorities for the site team every day.','Я ежедневно устанавливаю понятные приоритеты для команды на объекте.'],
+ ['I check whether the planned solution can be built in real site conditions.','Я проверяю, можно ли реализовать проектное решение в реальных условиях площадки.'],
+ ['I pay attention to details that can affect the next construction stage.','Я обращаю внимание на детали, которые могут повлиять на следующий этап строительства.'],
+ ['I coordinate the work sequence before several teams enter the same area.','Я согласовываю последовательность работ до выхода нескольких бригад на один участок.'],
+ ['I make sure that hidden works are inspected before they are covered.','Я слежу за тем, чтобы скрытые работы проверялись до их закрытия.'],
+ ['I keep accurate records of completed work and site decisions.','Я веду точный учёт выполненных работ и решений, принятых на площадке.'],
+ ['I verify material quantities before placing an order.','Я проверяю объёмы материалов перед оформлением заказа.'],
+ ['I compare supplier information with the technical specification.','Я сравниваю информацию поставщика с технической спецификацией.'],
+ ['I control temporary works because they directly affect site safety.','Я контролирую временные конструкции, потому что они напрямую влияют на безопасность площадки.'],
+ ['I check access routes for workers, materials and lifting equipment.','Я проверяю пути доступа для рабочих, материалов и грузоподъёмной техники.'],
+ ['I organize the work so that completed areas are not damaged by the next teams.','Я организую работу так, чтобы готовые участки не повреждались следующими бригадами.'],
+ ['I discuss changes before they create extra cost or delay.','Я обсуждаю изменения до того, как они приведут к дополнительным расходам или задержке.'],
+ ['I can explain a technical issue in simple and clear language.','Я могу объяснить технический вопрос простым и понятным языком.'],
+ ['I listen to specialists, but I always check the practical result.','Я слушаю специалистов, но всегда проверяю практический результат.'],
+ ['I use drawings, site measurements and photographs to confirm the facts.','Я использую чертежи, замеры на объекте и фотографии для подтверждения фактов.'],
+ ['I prefer decisions that are safe, buildable and easy to maintain.','Я предпочитаю решения, которые безопасны, выполнимы и удобны в эксплуатации.'],
+ ['I understand the importance of documentation for project handover.','Я понимаю важность документации для сдачи проекта.'],
+ ['I prepare the site team for inspections and important concrete pours.','Я подготавливаю команду объекта к проверкам и ответственным бетонированиям.'],
+ ['I monitor critical work continuously until the risk is removed.','Я постоянно контролирую критические работы до устранения риска.'],
+ ['I support the team, but I also require clear responsibility.','Я поддерживаю команду, но также требую чёткой ответственности.'],
+ ['I remain calm when the project is under pressure.','Я сохраняю спокойствие, когда проект находится под давлением.'],
+ ['I can adapt my management style to the project and the team.','Я могу адаптировать стиль управления под проект и команду.'],
+ ['I am interested in modern construction methods and digital control tools.','Я интересуюсь современными методами строительства и цифровыми инструментами контроля.'],
+ ['I want to learn local standards and company procedures as quickly as possible.','Я хочу как можно быстрее изучить местные стандарты и процедуры компании.'],
+ ['I am ready to prove my professional level through practical results.','Я готов доказать свой профессиональный уровень практическими результатами.'],
+ ['My goal is to become a strong and reliable part of the project team.','Моя цель — стать сильной и надёжной частью проектной команды.']
+ ]}
 
-const RECITERS=[
- {id:"alafasy",name:"Мишари Рашид аль-Афаси",note:"Основной",folder:"Alafasy_128kbps",type:"ayah"},
- {id:"husary",name:"Махмуд Халиль аль-Хусари",note:"Рекомендуется для хифза",folder:"Husary_128kbps",type:"ayah"},
- {id:"minshawi",name:"Мухаммад Сиддик аль-Миншави",note:"Размеренное чтение",folder:"Minshawy_Murattal_128kbps",type:"ayah"},
- {id:"sudais",name:"Абдуррахман ас-Судайс",note:"Дополнительный",folder:"Abdurrahmaan_As-Sudais_192kbps",type:"ayah"},
- {id:"basit",name:"Абдул-Басит Абдус-Самад",note:"Дополнительный",folder:"Abdul_Basit_Murattal_192kbps",type:"ayah"}
 ];
-const TIPS=[
-["Совет хифза","После нового аята обязательно соедините его с предыдущим. Это укрепляет переходы внутри суры."],
-["Совет хифза","Небольшой объём, закреплённый уверенно, полезнее большого фрагмента, который быстро распадается в памяти."],
-["Совет хифза","Иногда закройте текст и попробуйте мысленно представить расположение слов на странице."],
-["Совет хифза","Регулярное повторение — не дополнение к хифзу, а часть самого хифза."],
-["Совет хифза","Если два места похожи по звучанию, тренируйте различия отдельно."]
-];
-const VIRTUES=[
-["Достоинство чтения","За чтение каждой буквы Книги Аллаха передана награда, умножаемая в десять раз.","Джами‘ ат-Тирмизи, 2910"],
-["Достоинство чтения","В достоверном хадисе передано побуждение читать Коран, который станет заступником для тех, кто был связан с ним.","Сахих Муслим, 804a"]
-];
 
-let surahs=[...FALLBACK], currentSurah=null,currentAyah=1,ayahData=[],playing=false,auto=false,repeatDone=0,sessionStarted=false;
-const audio=document.getElementById('audio');
-const state=JSON.parse(localStorage.getItem('everyayah_state')||'{}');
-state.reciter=state.reciter||'alafasy'; if(!RECITERS.some(r=>r.id===state.reciter)) state.reciter='alafasy';state.sessions=state.sessions||0;state.progress=state.progress||{};state.lastSurah=state.lastSurah||114;state.lastAyah=state.lastAyah||1;
-
-function save(){localStorage.setItem('everyayah_state',JSON.stringify(state));refreshStats()}
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-function go(id){
- document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.getElementById('nav').style.display=id==='cover'?'none':'grid';
- document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.target===id));
- if(id==='progress'||id==='today'||id==='repeat')refreshStats();
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function renderSurahs(){
- const el=document.getElementById('surahList');el.innerHTML='';
- surahs.forEach(s=>{
-   const p=state.progress[s.number]||{};
-   const status=p.ayah?`Аят ${p.ayah}`:'Не начато';
-   const d=document.createElement('button');d.className='surah';d.style.color='inherit';d.style.textAlign='left';d.onclick=()=>openSurah(s.number);
-   d.innerHTML=`<div class="snum">${s.number}</div><div class="smeta"><b>${s.ru}</b><span class="muted">${s.ayahs} аятов</span></div><div class="ar-small">${s.arabic}</div><div class="badge">${status}</div>`;
-   el.appendChild(d);
- })
-}
-function reciter(){return RECITERS.find(r=>r.id===state.reciter)||RECITERS[1]}
-function renderReciters(){
- const el=document.getElementById('reciters');el.innerHTML='';
- RECITERS.forEach(r=>{
-  const d=document.createElement('div');d.className='reciter '+(r.id===state.reciter?'selected':'');
-  d.innerHTML=`<div class="row"><div><b>${r.name}</b><div class="notice">${r.note}</div></div><button class="smallbtn">Выбрать</button></div>`;
-  d.querySelector('button').onclick=()=>{state.reciter=r.id;save();renderReciters();toast(`Выбран: ${r.name}`);if(currentSurah)loadAudio()};
-  el.appendChild(d);
- })
-}
-async function openSurah(n){
- currentSurah=surahs.find(s=>s.number===n);
- currentAyah=(state.progress[n]&&state.progress[n].ayah)||1;
- document.getElementById('learnSurahNo').textContent=`Сура ${n} · ${currentSurah.ayahs} аятов`;
- document.getElementById('learnSurahName').textContent=currentSurah.ru;
- go('learn');
- document.getElementById('ayahText').textContent='Загрузка текста из проверенного источника…';
- try{
-   const r=await fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`);
-   const j=await r.json();
-   ayahData=j.data.ayahs.map(a=>({n:a.numberInSurah,text:a.text}));
- }catch(e){ayahData=[];toast('Не удалось загрузить текст. Проверьте интернет.')}
- renderAyah();loadAudio();
-}
-function renderAyah(){
- const a=ayahData.find(x=>x.n===currentAyah);
- document.getElementById('ayahMeta').textContent=`${currentSurah?currentSurah.ru:''} · аят ${currentAyah}`;
- document.getElementById('ayahText').textContent=a?a.text:'Текст аята загружается из проверенного источника';
- document.getElementById('repeatPill').textContent=`повтор ${repeatDone} / ${document.getElementById('repeatSel').value}`;
- document.getElementById('reciterLabel').textContent=reciter().name;
- state.lastSurah=currentSurah?.number||state.lastSurah;state.lastAyah=currentAyah;
- save();
-}
-function ayahUrl(){
- const r=reciter();
- if(r.type!=='ayah')return null;
- return `https://everyayah.com/data/${r.folder}/${String(currentSurah.number).padStart(3,'0')}${String(currentAyah).padStart(3,'0')}.mp3`;
-}
-function loadAudio(){
- audio.pause();playing=false;document.getElementById('playBtn').textContent='▶';repeatDone=0;
- const url=ayahUrl();
- if(url){audio.src=url;audio.load()}else{audio.removeAttribute('src');audio.load()}
- renderAyah();
-}
-function togglePlay(){
- if(!currentSurah)return;
- if(reciter().type!=='ayah'){toast('Для Люхайдана в MVP подключён выбор, но режим «аят × N» включим после подтверждения стабильного ayah-by-ayah источника.');return}
- if(audio.paused){audio.play().catch(()=>toast('Не удалось запустить аудио. Проверьте интернет.'));}else audio.pause();
-}
-function toggleAyah(){document.getElementById('ayahText').classList.toggle('hidden')}
-function prevAyah(){if(currentAyah>1){currentAyah--;loadAudio()}}
-function nextAyah(){if(currentSurah&&currentAyah<currentSurah.ayahs){currentAyah++;loadAudio()}else toast('Конец суры')}
-function startAuto(){
- if(!currentSurah)return;
- if(reciter().type!=='ayah'){toast('Для автоматического повторения выберите Аль-Афаси, Аль-Хусари, Аш-Шатри или Абдул-Басита.');return}
- auto=!auto;
- document.getElementById('autoBtn').textContent=auto?'ОСТАНОВИТЬ АВТОРЕЖИМ':'УЧИТЬ АВТОМАТИЧЕСКИ';
- if(auto){repeatDone=0;sessionStarted=true;audio.currentTime=0;audio.play().catch(()=>toast('Не удалось запустить аудио'))}else audio.pause();
-}
-audio.addEventListener('play',()=>{playing=true;document.getElementById('playBtn').textContent='Ⅱ'});
-audio.addEventListener('pause',()=>{playing=false;document.getElementById('playBtn').textContent='▶'});
-audio.addEventListener('timeupdate',()=>{if(audio.duration)document.getElementById('audioProgress').style.width=(audio.currentTime/audio.duration*100)+'%'});
-audio.addEventListener('ended',()=>{
- if(!auto)return;
- repeatDone++;
- renderAyah();
- const max=+document.getElementById('repeatSel').value;
- if(repeatDone<max){
-   const pause=+document.getElementById('pauseSel').value*1000;
-   setTimeout(()=>{if(auto){audio.currentTime=0;audio.play()}},pause);
- }else{
-   const p=state.progress[currentSurah.number]||{};
-   p.ayah=Math.max(p.ayah||0,currentAyah);p.last=Date.now();state.progress[currentSurah.number]=p;save();
-   repeatDone=0;
-   if(currentAyah<currentSurah.ayahs){
-     currentAyah++;loadAudio();
-     setTimeout(()=>{if(auto)audio.play()},500);
-   }else{
-     auto=false;document.getElementById('autoBtn').textContent='УЧИТЬ АВТОМАТИЧЕСКИ';
-     state.sessions++;save();toast('Сура пройдена. Хорошее время для чтения целиком по памяти.');
-     maybePrompt();
-   }
- }
-});
-function refreshStats(){
- const vals=Object.values(state.progress),sur=vals.length, ay=vals.reduce((a,p)=>a+(p.ayah||0),0);
- const total=FALLBACK.reduce((a,s)=>a+s.ayahs,0),pct=Math.min(100,Math.round(ay/total*100));
- document.getElementById('pAyahs').textContent=ay;document.getElementById('pSurahs').textContent=sur;document.getElementById('pSessions').textContent=state.sessions;
- document.getElementById('pPct').textContent=pct+'%';document.getElementById('pBar').style.width=pct+'%';
- document.getElementById('surahProgress').textContent=sur;document.getElementById('juzProgress').textContent=pct+'%';document.getElementById('revCount').textContent=sur;
- document.getElementById('repeatText').textContent=sur?`${sur} сур находятся в системе повторения. Приоритет — те, к которым вы давно не возвращались.`:'Пока нет сур в очереди. Начните изучение — система запомнит прогресс.';
- document.getElementById('resumeText').textContent=state.progress[state.lastSurah]?`Продолжить: сура ${state.lastSurah}, аят ${state.lastAyah}`:'Спокойное возвращение к Корану';
-}
-function maybePrompt(){
- const n=state.sessions;
- const cadence=n<3?1:n<8?2:4;
- if(n>0&&n%cadence===0)showReminder();
-}
-function showReminder(){
- const useVirtue=state.sessions%2===0;
- const item=useVirtue?VIRTUES[state.sessions%VIRTUES.length]:TIPS[state.sessions%TIPS.length];
- const source=useVirtue?`<div class="source">Источник: ${item[2]}</div>`:'';
- showSheet(`<button class="close" onclick="closeModal()">×</button><h2>${item[0]}</h2><div class="paper">${item[1]}${source}</div><div class="row" style="margin-top:14px"><button class="secondary" onclick="closeModal()">Закрыть</button><button class="secondary" onclick="snooze()">Показывать реже</button></div>`);
-}
-function snooze(){state.sessions+=2;save();closeModal();toast('Напоминания будут появляться реже')}
-function showSheet(html){document.getElementById('sheet').innerHTML=html;document.getElementById('modal').classList.add('show')}
-function closeModal(){document.getElementById('modal').classList.remove('show')}
-function showMethod(){
- showSheet(`<button class="close" onclick="closeModal()">×</button><h2>Путь хифза</h2>
- <div class="paper"><b>1. Подготовка.</b> Спокойствие, намерение, сосредоточенность.<br><br>
- <b>2. Новый аят.</b> Слушайте и читайте небольшими фрагментами.<br><br>
- <b>3. Зрительная память.</b> Внимательно смотрите на расположение слов.<br><br>
- <b>4. Связь.</b> Соединяйте конец предыдущего аята с началом следующего.<br><br>
- <b>5. Повторение.</b> Старый материал регулярно возвращается вместе с новым.<br><br>
- <b>6. Проверка.</b> Периодически скрывайте текст и начинайте чтение не только с начала суры.</div>`);
-}
-function showSources(){
- showSheet(`<button class="close" onclick="closeModal()">×</button><h2>Источники и примечания</h2>
- <div class="paper">Методическая основа: материалы о заучивании Корана, предоставленные пользователем, включая Э. Р. Кулиева, М. Ф. Муртазина и S. M. Halilovic.<br><br>
- Арабский текст в MVP загружается из Quran API (quran-uthmani). Аудио по аятам — из открытой коллекции EveryAyah для поддерживаемых чтецов.<br><br>
- Религиозные мотивационные карточки должны публиковаться только после проверки текста и источника.</div>`);
-}
-function showSettings(){go('settings')}
-
-document.getElementById('repeatSel').addEventListener('change',renderAyah);
-fetch('https://api.alquran.cloud/v1/surah').then(r=>r.json()).then(j=>{
- const meta=j.data.filter(s=>s.number>=78&&s.number<=114);
- if(meta.length===37)surahs=FALLBACK.map(f=>{const m=meta.find(x=>x.number===f.number);return {...f,arabic:m?.name||f.arabic,ayahs:m?.numberOfAyahs||f.ayahs}});
- renderSurahs();
-}).catch(()=>renderSurahs());
-
-renderSurahs();renderReciters();refreshStats();
-
-const ROTATING_CARDS=[
- {title:"Совет хифза",text:"После нового аята обязательно соедините его с предыдущим. Так укрепляются переходы внутри суры."},
- {title:"Совет хифза",text:"Перед скрытием текста несколько секунд смотрите на расположение слов и окончание строки."},
- {title:"Совет хифза",text:"Новый материал не должен вытеснять старый: сначала оживите вчерашние аяты."},
- {title:"Совет хифза",text:"Если два места похожи по звучанию, отдельно закрепите именно место различия."},
- {title:"Совет хифза",text:"Периодически начинайте уже выученную суру не только с первого аята."},
- {title:"Совет хифза",text:"Использование одного и того же мусхафа помогает зрительной памяти удерживать расположение текста."},
- {title:"Достоинство чтения",text:"За чтение каждой буквы Книги Аллаха передана награда, умножаемая в десять раз.",source:"Джами‘ ат-Тирмизи, 2910"},
- {title:"Достоинство чтения",text:"В достоверном хадисе передано побуждение читать Коран: он станет заступником для тех, кто был связан с ним.",source:"Сахих Муслим, 804a"}
-];
-let inlineTipIndex=0;
-function rotateInlineTip(){
- const c=ROTATING_CARDS[inlineTipIndex++ % ROTATING_CARDS.length];
- const box=document.getElementById("inlineTipText");
- if(!box)return;
- box.style.opacity="0";
- setTimeout(()=>{document.getElementById("inlineTipTitle").textContent=c.title;box.textContent=c.text;box.style.opacity="1"},220);
-}
-setInterval(rotateInlineTip,18000);
-
-state.font=state.font||"madani";
-state.opens=(state.opens||0)+1;
-state.cardCursor=state.cardCursor||0;
-state.snoozeUntil=state.snoozeUntil||0;
-save();
-
-const fontSel=document.getElementById("fontSel");
-if(fontSel){fontSel.value=state.font;fontSel.addEventListener("change",e=>{state.font=e.target.value;save();renderAyah()})}
-
-const baseRenderAyah=renderAyah;
-renderAyah=function(){
- baseRenderAyah();
- const el=document.getElementById("ayahText");
- if(el){el.classList.remove("madani","amiri","naskh");el.classList.add(state.font)}
+const DICT = {
+ construction:'строительство',building:'здание',engineering:'инженерия',experience:'опыт',project:'проект',manage:'управлять',manager:'руководитель',management:'управление',site:'площадка',start:'начало',finish:'завершение',complete:'полный',completed:'завершённый',cycle:'цикл',residential:'жилой',commercial:'коммерческий',infrastructure:'инфраструктура',practical:'практический',technical:'технический',responsibility:'ответственность',decision:'решение',process:'процесс',surveying:'геодезия',excavation:'разработка грунта',soil:'грунт',foundation:'фундамент',pile:'свая',piles:'сваи',slab:'плита',slabs:'плиты',column:'колонна',columns:'колонны',wall:'стена',walls:'стены',beam:'балка',beams:'балки',stairs:'лестницы',roof:'кровля',facade:'фасад',frame:'каркас',reinforced:'железобетонный',concrete:'бетон',reinforcement:'арматура',formwork:'опалубка',pouring:'заливка',strength:'прочность',quality:'качество',safety:'безопасность',schedule:'график',cost:'стоимость',materials:'материалы',contractor:'подрядчик',contractors:'подрядчики',subcontractor:'субподрядчик',engineer:'инженер',engineers:'инженеры',designer:'проектировщик',designers:'проектировщики',supplier:'поставщик',suppliers:'поставщики',crew:'бригада',crews:'бригады',water:'вода',drainage:'водоотведение',heating:'отопление',ventilation:'вентиляция',air:'воздух',conditioning:'кондиционирование',electrical:'электрический',power:'электроснабжение',fire:'пожар',protection:'защита',smoke:'дым',testing:'испытания',commissioning:'пусконаладка',handover:'сдача',drawings:'чертежи',drawing:'чертёж',opening:'проём',openings:'проёмы',embedded:'закладной',parts:'детали',load:'нагрузка',loads:'нагрузки',ground:'основание/грунт',system:'система',systems:'системы',problem:'проблема',problems:'проблемы',solution:'решение',solutions:'решения',defect:'дефект',defects:'дефекты',risk:'риск',risks:'риски',deadline:'срок',deadlines:'сроки',progress:'прогресс',control:'контролировать',coordinate:'координировать',inspect:'проверять',check:'проверять',install:'монтировать',prepare:'подготавливать',build:'строить',understand:'понимать',work:'работа',works:'работы',ready:'готовый',operational:'введённый в эксплуатацию',strong:'сильный',skills:'навыки',team:'команда',value:'ценность',international:'международный',learn:'учиться',improving:'улучшающий',pressure:'давление',reliable:'надёжный',effective:'эффективный',efficient:'эффективный',cause:'причина',visible:'видимый',real:'настоящий',before:'до',after:'после',during:'во время',from:'от',to:'до/к',with:'с',without:'без',according:'согласно',must:'должен',should:'следует',can:'могу',ready:'готов',main:'главный',area:'область',expertise:'экспертиза',role:'роль',roles:'роли',years:'лет',more:'более',than:'чем',empty:'пустой',finished:'завершённый',fully:'полностью',different:'разные',whole:'весь',major:'основной',stage:'этап',stages:'этапы'
 };
 
-function canScheduledCard(){
- return Date.now()>state.snoozeUntil && audio.paused &&
- !document.getElementById("learn").classList.contains("active") &&
- !document.getElementById("modal").classList.contains("show");
-}
-function showScheduledCard(){
- if(!canScheduledCard())return setTimeout(showScheduledCard,22000);
- const c=ROTATING_CARDS[state.cardCursor++ % ROTATING_CARDS.length];save();
- const src=c.source?`<div class="source">Источник: ${c.source}</div>`:"";
- showSheet(`<button class="close" onclick="closeModal()">×</button><h2>${c.title}</h2><div class="paper">${c.text}${src}</div><div class="row" style="margin-top:14px"><button class="secondary" onclick="closeModal()">Закрыть</button><button class="secondary" onclick="snoozeAdvice(3)">Пауза 3 дня</button></div>`);
-}
-function snoozeAdvice(days){state.snoozeUntil=Date.now()+days*86400000;save();closeModal()}
+const EXTRA_DICT = {
+  'a': 'один / какой-либо',
+  'accept': 'принимать',
+  'acceptance': 'приёмка',
+  'access': 'доступ / подъезд',
+  'accessible': 'доступный',
+  'accurate': 'точный',
+  'actively': 'активно',
+  'activities': 'работы / виды деятельности',
+  'actual': 'фактический',
+  'adapt': 'адаптироваться',
+  'adaptation': 'адаптация',
+  'additional': 'дополнительный',
+  'affect': 'влиять',
+  'affecting': 'влияющий',
+  'affects': 'влияет',
+  'again': 'снова',
+  'agent': 'состав / средство',
+  'agree': 'согласовать / соглашаться',
+  'agreed': 'согласованный',
+  'alarm': 'сигнализация',
+  'aligned': 'выровненный',
+  'alignment': 'выравнивание',
+  'alikhan': 'Алихан',
+  'all': 'все / весь',
+  'allow': 'позволять',
+  'also': 'также',
+  'always': 'всегда',
+  'am': 'являюсь',
+  'an': 'один / какой-либо',
+  'anchors': 'анкеры',
+  'and': 'и',
+  'another': 'другой',
+  'any': 'любой',
+  'appear': 'появляться',
+  'appearance': 'внешний вид',
+  'appears': 'появляется',
+  'applied': 'нанесённый / применённый',
+  'approved': 'утверждённый',
+  'architectural': 'архитектурный',
+  'are': 'являются / находятся',
+  'areas': 'участки / зоны',
+  'around': 'вокруг',
+  'arrives': 'прибывает',
+  'as': 'как / в качестве',
+  'as-built': 'исполнительный / по факту выполненных работ',
+  'at': 'в / на',
+  'attention': 'внимание',
+  'available': 'доступный / имеющийся',
+  'avoid': 'избегать',
+  'axes': 'оси',
+  'backfilling': 'обратная засыпка',
+  'backup': 'резервный',
+  'bar': 'стержень',
+  'barrier': 'барьер / изоляционный слой',
+  'base': 'основание',
+  'based': 'основанный',
+  'be': 'быть',
+  'bearing': 'опирание / несущий',
+  'because': 'потому что',
+  'become': 'становиться',
+  'begin': 'начинать',
+  'begins': 'начинается',
+  'behind': 'за / позади',
+  'believe': 'считать / верить',
+  'below': 'ниже',
+  'bending': 'изгиб',
+  'between': 'между',
+  'block': 'блок / мешать',
+  'blocks': 'блоки',
+  'boards': 'плиты / щиты',
+  'both': 'оба / как...так и',
+  'bottom': 'нижний / низ',
+  'boundaries': 'границы',
+  'brackets': 'кронштейны',
+  'bring': 'приносить',
+  'buildings': 'здания',
+  'but': 'но',
+  'by': 'посредством / кем-либо',
+  'cable': 'кабель',
+  'cage': 'каркас',
+  'calm': 'спокойный',
+  'cap': 'ростверк / оголовок',
+  'carefully': 'тщательно / аккуратно',
+  'carried': 'выполненный / перенесённый',
+  'carries': 'несёт / воспринимает',
+  'carry': 'нести / воспринимать',
+  'cast': 'бетонировать / отливать',
+  'ceilings': 'потолки',
+  'cement': 'цемент',
+  'certificates': 'сертификаты',
+  'challenges': 'сложности / задачи',
+  'change': 'изменение / менять',
+  'changes': 'изменения',
+  'checked': 'проверенный',
+  'choose': 'выбирать',
+  'cladding': 'облицовка',
+  'clarified': 'уточнённый',
+  'clarity': 'ясность',
+  'clean': 'чистый',
+  'clear': 'понятный / очистить',
+  'clearance': 'расчистка / зазор',
+  'clearly': 'понятно',
+  'closing': 'закрытие',
+  'collapse': 'обрушение',
+  'collect': 'собирать',
+  'combine': 'совмещать',
+  'comfortable': 'уверенный / комфортно',
+  'communicate': 'общаться',
+  'compacted': 'уплотнённый',
+  'compaction': 'уплотнение',
+  'company': 'компания',
+  'compare': 'сравнивать',
+  'complex': 'сложный',
+  'compressive': 'на сжатие',
+  'concreting': 'бетонирование',
+  'condition': 'состояние / условие',
+  'conditions': 'условия',
+  'confirm': 'подтверждать',
+  'confirms': 'подтверждает',
+  'conflict': 'конфликтовать / пересечение',
+  'conflicts': 'конфликты / пересечения',
+  'connected': 'соединённый',
+  'connections': 'соединения / примыкания',
+  'connects': 'соединяет',
+  'construct': 'возводить',
+  'continue': 'продолжать',
+  'continues': 'продолжается',
+  'continuing': 'продолжение',
+  'continuity': 'непрерывность',
+  'continuous': 'непрерывный',
+  'contribute': 'вносить вклад',
+  'controlled': 'контролируемый',
+  'coordinated': 'согласованный',
+  'coordination': 'координация / согласование',
+  'core': 'ядро жёсткости',
+  'corners': 'углы',
+  'correct': 'правильный / исправить',
+  'corrected': 'исправленный',
+  'correction': 'исправление / устранение замечания',
+  'correctly': 'правильно',
+  'cost-effective': 'экономически эффективный',
+  'costs': 'затраты',
+  'couplers': 'муфты',
+  'course': 'ряд кладки',
+  'cover': 'защитный слой / закрывать',
+  'cracks': 'трещины',
+  'create': 'создавать',
+  'creates': 'создаёт',
+  'critical': 'критический',
+  'crushed': 'щебёночный / дроблёный',
+  'curing': 'уход за бетоном / набор прочности',
+  'cutting': 'резка / штробление',
+  'daily': 'ежедневный',
+  'damage': 'повреждение',
+  'damaged': 'повреждённый',
+  'damaging': 'повреждающий',
+  'day': 'день',
+  'decisions': 'решения',
+  'define': 'определять',
+  'delay': 'задержка',
+  'delays': 'задержки',
+  'deliveries': 'поставки',
+  'delivery': 'поставка',
+  'depends': 'зависит',
+  'depth': 'глубина',
+  'depths': 'глубины',
+  'design': 'проект / проектирование',
+  'developing': 'развивающийся',
+  'development': 'развитие',
+  'diameter': 'диаметр',
+  'diameters': 'диаметры',
+  'difference': 'разница',
+  'difficult': 'сложный',
+  'dimension': 'размер',
+  'dimensions': 'размеры',
+  'directly': 'непосредственно',
+  'directs': 'направляет',
+  'discipline': 'раздел / дисциплина',
+  'discuss': 'обсуждать',
+  'distribution': 'распределение',
+  'divide': 'разделять',
+  'do': 'делать',
+  'documentation': 'документация',
+  'does': 'делает / вспомогательный глагол',
+  'doors': 'двери',
+  'doubtful': 'сомнительный',
+  'downtime': 'простой',
+  'drains': 'воронки / стоки',
+  'dry': 'сухой',
+  'drying': 'высыхание',
+  'ducts': 'воздуховоды',
+  'durable': 'долговечный',
+  'each': 'каждый',
+  'early': 'рано / ранний',
+  'easy': 'лёгкий / удобный',
+  'edges': 'края',
+  'effectively': 'эффективно',
+  'elements': 'элементы',
+  'emergency': 'аварийный',
+  'english': 'английский',
+  'enough': 'достаточно',
+  'enter': 'входить / проникать',
+  'environment': 'среда / условия работы',
+  'equipment': 'оборудование / техника',
+  'erosion': 'эрозия',
+  'errors': 'ошибки',
+  'essential': 'необходимый',
+  'even': 'ровный / даже',
+  'evenly': 'равномерно',
+  'every': 'каждый',
+  'everyone': 'все',
+  'excavate': 'разрабатывать грунт',
+  'excessive': 'чрезмерный',
+  'expansion': 'деформационный / расширение',
+  'expect': 'ожидать',
+  'explain': 'объяснять',
+  'extensive': 'обширный / большой',
+  'external': 'наружный',
+  'extraction': 'удаление / дымоудаление',
+  'facilities': 'объекты / сооружения',
+  'facts': 'факты',
+  'fall': 'падение / уклон',
+  'far': 'далеко',
+  'feedback': 'обратная связь',
+  'field': 'область / поле',
+  'fifteen': 'пятнадцать',
+  'final': 'окончательный',
+  'find': 'находить',
+  'finishing': 'отделочные работы',
+  'first': 'первый / сначала',
+  'fixed': 'закреплённый',
+  'flat': 'плоский',
+  'floor': 'этаж / перекрытие / пол',
+  'floors': 'этажи / перекрытия',
+  'focus': 'сосредоточиться',
+  'focused': 'сосредоточенный',
+  'follow': 'следовать',
+  'for': 'для',
+  'forces': 'воздействия / силы',
+  'formal': 'официальный',
+  'foundations': 'фундаменты',
+  'free': 'свободный / без',
+  'fresh': 'свежий',
+  'full-cycle': 'полного цикла',
+  'future': 'будущий',
+  'gap': 'зазор',
+  'gaps': 'зазоры',
+  'give': 'давать',
+  'giving': 'дающий',
+  'goal': 'цель',
+  'good': 'хороший',
+  'grade': 'класс / марка',
+  'gravity': 'самотёк / сила тяжести',
+  'groundwater': 'грунтовые воды',
+  'grow': 'расти',
+  'have': 'иметь',
+  'heads': 'оголовки',
+  'heat': 'тепло / жара',
+  'heavy': 'тяжёлый / сильный',
+  'height': 'высота',
+  'help': 'помогать',
+  'helps': 'помогает',
+  'hidden': 'скрытый',
+  'hide': 'скрывать',
+  'honeycombing': 'раковины и пустоты в бетоне',
+  'horizontal': 'горизонтальный',
+  'houses': 'дома',
+  'how': 'как',
+  'i': 'я',
+  'identify': 'определять / выявлять',
+  'if': 'если',
+  'immediately': 'сразу',
+  'impact': 'воздействие / удар',
+  'important': 'важный',
+  'improve': 'улучшать',
+  'improved': 'улучшенный',
+  'improves': 'улучшает',
+  'in': 'в',
+  'include': 'включать',
+  'includes': 'включает',
+  'inspected': 'проверенный',
+  'inspection': 'проверка / освидетельствование',
+  'installation': 'монтаж',
+  'installed': 'установленный / смонтированный',
+  'installing': 'монтаж / установка',
+  'instead': 'вместо',
+  'instructions': 'инструкции',
+  'insulation': 'утеплитель / изоляция',
+  'interested': 'заинтересованный',
+  'internal': 'внутренний',
+  'into': 'внутрь / в',
+  'investigate': 'исследовать / выяснять причину',
+  'investigated': 'проверенный / исследованный',
+  'involve': 'включать / привлекать',
+  'is': 'является / находится',
+  'issues': 'вопросы / проблемы',
+  'it': 'это / оно',
+  'its': 'его / её',
+  'joining': 'соединение',
+  'joints': 'стыки / швы',
+  'keep': 'держать / сохранять',
+  'knowledge': 'знания',
+  'laboratory': 'лаборатория / лабораторный',
+  'labour': 'рабочая сила',
+  'lap': 'нахлёст',
+  'laps': 'нахлёсты',
+  'large': 'крупный / большой',
+  'larger': 'более крупный',
+  'late': 'поздний / с задержкой',
+  'later': 'позже',
+  'latest': 'последний / актуальный',
+  'layer': 'слой',
+  'layers': 'слои',
+  'laying': 'укладка',
+  'lead': 'приводить / руководить',
+  'leak': 'протечка',
+  'leakage': 'утечка',
+  'leaks': 'протечки',
+  'lean': 'тощий бетон / подбетонка',
+  'leave': 'оставлять',
+  'length': 'длина',
+  'let': 'давайте / позволять',
+  'level': 'уровень / профессиональный уровень',
+  'levelled': 'выровненный',
+  'levels': 'уровни / отметки',
+  'lift': 'лифт / подъём',
+  'lifting': 'подъёмные работы',
+  'lines': 'линии / оси',
+  'lintels': 'перемычки',
+  'listen': 'слушать',
+  'listening': 'аудирование / восприятие на слух',
+  'logic': 'логика',
+  'long': 'длинный',
+  'long-term': 'долгосрочный',
+  'looking': 'ищущий / рассматривающий',
+  'loss': 'потеря',
+  'low': 'низкий',
+  'low-current': 'слаботочный',
+  'machines': 'машины / техника',
+  'maintain': 'обслуживать / сохранять',
+  'maintenance': 'обслуживание',
+  'make': 'делать / обеспечивать',
+  'making': 'принятие / выполнение',
+  'many': 'много',
+  'mark': 'размечать / отметка',
+  'masonry': 'кладка',
+  'match': 'соответствовать',
+  'material': 'материал',
+  'may': 'может',
+  'me': 'мне / меня',
+  'mechanical': 'механический',
+  'meet': 'соответствовать / встречаться',
+  'member': 'член команды',
+  'membrane': 'мембрана',
+  'methods': 'методы',
+  'mineral': 'минеральный',
+  'misses': 'пропускает',
+  'mix': 'смесь',
+  'moisture': 'влага',
+  'money': 'деньги',
+  'monolithic': 'монолитный',
+  'month': 'месяц',
+  'most': 'наиболее / большинство',
+  'movement': 'перемещение / деформация',
+  'multi-storey': 'многоэтажный',
+  'my': 'мой',
+  'myself': 'самостоятельно',
+  'name': 'имя',
+  'near': 'рядом / возле',
+  'necessary': 'необходимый',
+  'need': 'нужно / нуждаться',
+  'new': 'новый',
+  'next': 'следующий',
+  'not': 'не',
+  'of': 'из / родительный падеж',
+  'on': 'на',
+  'one': 'один',
+  'only': 'только',
+  'open': 'открытый',
+  'operate': 'работать / эксплуатироваться',
+  'operation': 'эксплуатация / работа',
+  'operations': 'операции / работы',
+  'opportunity': 'возможность',
+  'or': 'или',
+  'order': 'заказ / порядок',
+  'organizational': 'организационный',
+  'organize': 'организовывать',
+  'other': 'другой',
+  'out': 'наружу / из',
+  'outlets': 'водоприёмные воронки / выпуски',
+  'over-vibration': 'чрезмерное вибрирование',
+  'overall': 'общий',
+  'packages': 'пакеты работ',
+  'panels': 'панели / щиты',
+  'parapet': 'парапет',
+  'parking': 'паркинг',
+  'part': 'часть',
+  'partition': 'перегородка',
+  'pay': 'уделять / платить',
+  'penetrations': 'проходки',
+  'period': 'период',
+  'personal': 'личный',
+  'pipes': 'трубы',
+  'pit': 'котлован',
+  'placed': 'уложенный / размещённый',
+  'plan': 'план',
+  'planned': 'запланированный',
+  'planning': 'планирование',
+  'plans': 'планы',
+  'please': 'пожалуйста',
+  'plumb': 'вертикальный / по отвесу',
+  'points': 'точки / участки',
+  'polluted': 'загрязнённый',
+  'poor': 'плохой',
+  'position': 'положение',
+  'positions': 'положения',
+  'possible': 'возможный',
+  'prefer': 'предпочитать',
+  'preparation': 'подготовка',
+  'prepared': 'подготовленный',
+  'prevent': 'предотвращать',
+  'prevents': 'предотвращает',
+  'priorities': 'приоритеты',
+  'private': 'частный',
+  'processes': 'процессы',
+  'professional': 'профессиональный',
+  'professionally': 'профессионально',
+  'profiles': 'профили',
+  'projects': 'проекты',
+  'proper': 'правильный / надлежащий',
+  'properly': 'правильно',
+  'properties': 'объекты недвижимости',
+  'protect': 'защищать',
+  'protected': 'защищённый',
+  'protective': 'защитный',
+  'protects': 'защищает',
+  'prove': 'доказать',
+  'provides': 'обеспечивает',
+  'punching': 'продавливание',
+  'quantities': 'объёмы / количества',
+  'quantity': 'количество',
+  'quickly': 'быстро',
+  'rain': 'дождь',
+  'rainwater': 'дождевая вода',
+  'rapid': 'быстрый',
+  'reaches': 'достигает',
+  'recorded': 'зафиксированный',
+  'records': 'записи / учёт',
+  'recovery': 'восстановление / наверстывание',
+  'reduces': 'снижает',
+  'regularly': 'регулярно',
+  'release': 'смазка / освобождение',
+  'relevant': 'соответствующий',
+  'remain': 'оставаться',
+  'remove': 'удалять / снимать',
+  'removed': 'устранённый / снятый',
+  'removes': 'удаляет',
+  'repaired': 'отремонтированный',
+  'repairing': 'ремонт',
+  'replaced': 'заменённый',
+  'reported': 'сообщённый / отражённый в отчёте',
+  'reports': 'отчёты',
+  'require': 'требовать',
+  'required': 'необходимый / требуемый',
+  'requirement': 'требование',
+  'requirements': 'требования',
+  'requires': 'требует',
+  'resist': 'воспринимать / сопротивляться',
+  'responsibilities': 'обязанности',
+  'results': 'результаты',
+  'review': 'проверять / рассматривать',
+  'revision': 'редакция / изменение',
+  'right': 'правильный / право',
+  'roads': 'дороги',
+  'roofing': 'кровельные работы',
+  'routes': 'трассы / маршруты',
+  'rust': 'ржавчина / коррозия',
+  'safe': 'безопасный',
+  'samantha': 'Саманта',
+  'same': 'тот же / одинаковый',
+  'samples': 'образцы',
+  'sand': 'песок',
+  'saves': 'экономит',
+  'sealed': 'герметизированный',
+  'see': 'видеть',
+  'segregation': 'расслоение',
+  'seismic': 'сейсмический',
+  'selected': 'выбранный',
+  'senior': 'руководящий / старший',
+  'sequence': 'последовательность',
+  'serious': 'серьёзный',
+  'services': 'инженерные системы / услуги',
+  'set': 'устанавливать / задавать',
+  'several': 'несколько',
+  'shafts': 'шахты',
+  'shear': 'срез / поперечная сила',
+  'short-term': 'краткосрочный',
+  'show': 'показывать',
+  'sites': 'площадки',
+  'situation': 'ситуация',
+  'situations': 'ситуации',
+  'sleeves': 'гильзы',
+  'slope': 'уклон',
+  'slopes': 'уклоны',
+  'small': 'небольшой',
+  'snow': 'снег',
+  'soft': 'слабый / мягкий',
+  'solve': 'решать',
+  'space': 'пространство',
+  'spacing': 'шаг / расстояние',
+  'speaking': 'говорение / речь',
+  'special': 'особый',
+  'specialists': 'специалисты',
+  'specifications': 'спецификации / технические требования',
+  'spoken': 'разговорный / произнесённый',
+  'stability': 'устойчивость',
+  'stable': 'устойчивый',
+  'standards': 'стандарты',
+  'standing': 'застойный / стоящий',
+  'starting': 'начальный',
+  'starts': 'начинается',
+  'step': 'шаг / этап',
+  'still': 'всё ещё',
+  'stone': 'щебень / камень',
+  'stop': 'останавливать',
+  'stopped': 'остановленный',
+  'stored': 'складированный / сохранённый',
+  'straight': 'прямой',
+  'strengthen': 'усиливать',
+  'stripping': 'распалубка',
+  'structural': 'конструктивный / несущий',
+  'structure': 'конструкция',
+  'structures': 'конструкции',
+  'subcontractors': 'субподрядчики',
+  'sufficient': 'достаточный',
+  'suitable': 'подходящий',
+  'supplies': 'подаёт / поставки',
+  'supply': 'подача / снабжение',
+  'support': 'опора / поддерживать',
+  'supported': 'поддерживаемый',
+  'supports': 'опоры / стойки',
+  'sure': 'уверенный / убедиться',
+  'surface': 'поверхность',
+  'surveyors': 'геодезисты',
+  'take': 'брать / выполнять',
+  'taking': 'принятие / взятие',
+  'task': 'задача',
+  'tasks': 'задачи',
+  'technically': 'технически',
+  'technology': 'технология',
+  'temporary': 'временный',
+  'test': 'испытание / проверять',
+  'tested': 'испытанный',
+  'tests': 'испытания',
+  'that': 'что / который',
+  'the': 'определённый артикль',
+  'them': 'их / им',
+  'then': 'затем',
+  'there': 'там / имеется',
+  'they': 'они',
+  'thickness': 'толщина',
+  'thin': 'тонкий',
+  'this': 'этот',
+  'through': 'через',
+  'throughout': 'по всему / в течение',
+  'ticket': 'накладная',
+  'tight': 'плотный / герметичный',
+  'time': 'время / срок',
+  'today': 'сегодня',
+  'together': 'вместе',
+  'tomorrow': 'завтра',
+  'too': 'слишком / также',
+  'top': 'верхний / верх',
+  'toward': 'в направлении',
+  'track': 'отслеживать / путь',
+  'trained': 'обученный',
+  'transfer': 'передавать',
+  'transfers': 'передаёт',
+  'trapped': 'захваченный',
+  'trays': 'лотки',
+  'truck': 'автобетоносмеситель / грузовик',
+  'under': 'под',
+  'underground': 'подземный',
+  'understands': 'понимает',
+  'unnecessary': 'ненужный',
+  'unsafe': 'небезопасный',
+  'unsuitable': 'неподходящий',
+  'until': 'до тех пор пока',
+  'upper': 'верхний',
+  'us': 'нам / нас',
+  'use': 'использовать',
+  'used': 'используемый / привыкший',
+  'usually': 'обычно',
+  'valuable': 'ценный',
+  'vapour': 'пар',
+  'ventilated': 'вентилируемый',
+  'vertical': 'вертикальный',
+  'verticality': 'вертикальность',
+  'very': 'очень',
+  'vibrate': 'вибрировать',
+  'vibration': 'вибрирование',
+  'visually': 'визуально',
+  'voids': 'пустоты',
+  'volume': 'объём',
+  'want': 'хотеть',
+  'waterproofing': 'гидроизоляция',
+  'watertight': 'герметичный / водонепроницаемый',
+  'we': 'мы',
+  'weak': 'слабый',
+  'weaker': 'более слабый',
+  'weather': 'погода / погодные воздействия',
+  'week': 'неделя',
+  'welded': 'сваренный',
+  'well': 'хорошо',
+  'well-organized': 'хорошо организованный',
+  'wet': 'мокрый',
+  'what': 'что',
+  'when': 'когда',
+  'whenever': 'когда бы ни / каждый раз когда',
+  'where': 'где',
+  'why': 'почему',
+  'will': 'будет / будем',
+  'wind': 'ветер',
+  'windows': 'окна',
+  'wool': 'вата',
+  'worked': 'работал',
+  'worker': 'рабочий',
+  'workers': 'рабочие',
+  'working': 'работающий / рабочий процесс',
+  'your': 'ваш',
+  'buildable': 'реализуемый на стройплощадке',
+  'photographs': 'фотографии',
+  'measurements': 'замеры',
+  'verify': 'проверять / подтверждать',
+  'placing': 'размещение / оформление',
+  'specification': 'спецификация',
+  'procedures': 'процедуры',
+  'digital': 'цифровой',
+  'tools': 'инструменты',
+  'continuously': 'непрерывно',
+  'whether': 'ли',
+  'current': 'текущий',
+  'manageable': 'управляемый',
+  'covered': 'закрытый',
+  'direct': 'прямой / направлять',
+  'extra': 'дополнительный',
+  'style': 'стиль',
+  'local': 'местный',
+  'photograph': 'фотография'
+};
 
-/* First acquaintance: two appearances, then wider pauses. Never interrupts ayah/audio. */
-if(Date.now()>state.snoozeUntil){
- if(state.opens===1){setTimeout(showScheduledCard,12000);setTimeout(showScheduledCard,72000)}
- else if(state.opens<=3){setTimeout(showScheduledCard,32000)}
- else if(state.opens%4===0){setTimeout(showScheduledCard,50000)}
-}
 
+let activeCat = DATA[0].category;
+let voices = [];
+let preferredVoice = null;
+const tabs = document.getElementById('tabs');
+const content = document.getElementById('content');
+const search = document.getElementById('search');
+const voiceSelect = document.getElementById('voiceSelect');
+const rateSelect = document.getElementById('rateSelect');
+const pop = document.getElementById('pop');
+const popSource = document.getElementById('popSource');
+const popTranslation = document.getElementById('popTranslation');
+
+function escapeHtml(s){return s.replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+function wordsHtml(sentence){
+ return sentence.split(/(\s+)/).map(part=>{
+   if(/^\s+$/.test(part)) return part;
+   const raw=part; const clean=part.toLowerCase().replace(/[^a-z'-]/g,'');
+   return `<span class="word" data-word="${escapeHtml(clean)}" data-raw="${escapeHtml(raw)}">${escapeHtml(raw)}</span>`;
+ }).join('');
+}
+function buildTabs(){
+ tabs.innerHTML=DATA.map(d=>`<button class="tab ${d.category===activeCat?'active':''}" data-cat="${escapeHtml(d.category)}">${escapeHtml(d.title.replace(/^\d+\.\s*/,''))}</button>`).join('');
+ tabs.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;document.getElementById('totalPhraseCount').textContent=DATA.reduce((sum,s)=>sum+s.items.length,0);
+buildTabs();render();});
+}
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const section=DATA.find(d=>d.category===activeCat);
+ const filtered=section.items.filter(([en,ru])=>!q||en.toLowerCase().includes(q)||ru.toLowerCase().includes(q));
+ document.getElementById('empty').style.display=filtered.length?'none':'block';
+ content.innerHTML=`<section class="section"><div class="section-title"><h3>${escapeHtml(section.title)}</h3><span class="count">${filtered.length} фраз</span></div><div class="cards">${filtered.map(([en,ru],i)=>`
+ <article class="card" data-en="${escapeHtml(en)}" data-ru="${escapeHtml(ru)}">
+  <div class="card-top"><span class="num">${String(i+1).padStart(2,'0')}</span><button class="audio-btn" aria-label="Озвучить">🔊</button></div>
+  <div class="en">${wordsHtml(en)}</div>
+  <div class="ru">${escapeHtml(ru)}</div>
+ </article>`).join('')}</div></section>`;
+ attachCardEvents();
+}
+function showPop(src,tr){popSource.textContent=src;popTranslation.textContent=tr;pop.classList.add('show');}
+function lookupWord(key, card){
+ const direct=DICT[key] || EXTRA_DICT[key];
+ if(direct) return direct;
+ const variants=[];
+ if(key.endsWith('ies')) variants.push(key.slice(0,-3)+'y');
+ if(key.endsWith('es')) variants.push(key.slice(0,-2));
+ if(key.endsWith('s')) variants.push(key.slice(0,-1));
+ if(key.endsWith('ing')) variants.push(key.slice(0,-3),key.slice(0,-3)+'e');
+ if(key.endsWith('ed')) variants.push(key.slice(0,-2),key.slice(0,-1));
+ if(key.endsWith('ly')) variants.push(key.slice(0,-2));
+ for(const v of variants){if(DICT[v]||EXTRA_DICT[v]) return DICT[v]||EXTRA_DICT[v];}
+ return 'В контексте этого предложения: ' + card.dataset.ru;
+}
+function speak(text){
+ if(!text){return;}
+ if(!('speechSynthesis' in window)){showPop('Аудио','Браузер не поддерживает озвучку.');return;}
+ speechSynthesis.cancel();
+ const speech=new SpeechSynthesisUtterance(text);
+ speech.lang='en-US';
+ speech.rate=parseFloat(rateSelect.value)||0.88;
+ const availableVoices=speechSynthesis.getVoices();
+ const manuallySelected=availableVoices.find(v=>v.name===voiceSelect.value);
+ const preferred=manuallySelected ||
+   availableVoices.find(v=>v.lang.startsWith('en') && /Samantha|Ava|Female|Google US English/i.test(v.name)) ||
+   availableVoices.find(v=>v.lang.startsWith('en'));
+ if(preferred){speech.voice=preferred;}
+ speechSynthesis.speak(speech);
+}
+function attachCardEvents(){
+ document.querySelectorAll('.card').forEach(card=>{
+   card.querySelector('.audio-btn').onclick=e=>{e.stopPropagation();speak(card.dataset.en)};
+   const enEl=card.querySelector('.en'); let tapTimer=null; let tapCount=0;
+   enEl.addEventListener('click',e=>{
+     const word=e.target.closest('.word'); if(!word)return;
+     tapCount++;
+     clearTimeout(tapTimer);
+     tapTimer=setTimeout(()=>{
+       if(tapCount>=2){card.querySelector('.ru').classList.toggle('show');showPop(card.dataset.en,card.dataset.ru);}
+       else{
+         document.querySelectorAll('.word.active').forEach(w=>w.classList.remove('active'));word.classList.add('active');
+         const key=word.dataset.word; const tr=lookupWord(key,card);showPop(word.dataset.raw,tr);
+       }
+       tapCount=0;
+     },280);
+   });
+ });
+}
+function loadVoices(){
+ voices=speechSynthesis.getVoices().filter(v=>v.lang && v.lang.startsWith('en'));
+ preferredVoice=voices.find(v=>/Samantha|Ava|Female|Google US English/i.test(v.name)) || voices[0] || null;
+ voiceSelect.innerHTML=voices.length?voices.map(v=>`<option value="${escapeHtml(v.name)}" ${preferredVoice&&v.name===preferredVoice.name?'selected':''}>${escapeHtml(v.name)} — ${escapeHtml(v.lang)}</option>`).join(''):'<option>Системный английский голос</option>';
+ if(preferredVoice) voiceSelect.value=preferredVoice.name;
+}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+search.addEventListener('input',render);
+document.getElementById('closePop').onclick=()=>pop.classList.remove('show');
+document.getElementById('stopSpeech').onclick=()=>speechSynthesis.cancel();
+document.getElementById('testVoice').onclick=()=>speak('Hello. This is a clear English voice for construction training. I manage the full construction process from start to finish.');
+document.getElementById('speakAll').onclick=()=>{const s=DATA.find(d=>d.category===activeCat);speak(s.items.map(x=>x[0]).join(' ... '));};
+document.getElementById('topBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+document.getElementById('totalPhraseCount').textContent=DATA.reduce((sum,s)=>sum+s.items.length,0);
+buildTabs();render();
 </script>
 </body>
 </html>
